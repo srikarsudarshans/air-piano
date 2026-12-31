@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Air Piano</title>
+<meta name="description" content="Pull glowing strings between your hands on webcam and play them as a piano. String length sets the note, across all 88 keys.">
+<meta property="og:title" content="Air Piano"><meta property="og:description" content="Pull a string between your hands. Hear a piano."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317181c'/%3E%3Cpath d='M7 20 25 12' stroke='%238fd0ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--soft:light-dark(#f5f5f7,#161617);--ink:light-dark(#1d1d1f,#f5f5f7);--dim:light-dark(#6e6e73,#a1a1a6);--blue:light-dark(#0066cc,#2997ff);--line:light-dark(#d2d2d7,#38383b);--seg:light-dark(#e8e8ed,#2a2a2d);--on:light-dark(#fff,#636366)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.07;text-wrap:balance}
+p{margin:0}button,select,input{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.w{max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b4d57"/><stop offset=".5" stop-color="#1b1c21"/><stop offset="1" stop-color="#08090b"/></linearGradient>
+<linearGradient id="pw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3cf8d"/><stop offset="1" stop-color="#b7772d"/></linearGradient>
+<symbol id="piano" viewBox="0 0 420 330"><path d="M66 150 118 22C200 0 268 18 300 62c26 36 62 30 74 58l10 34Z" fill="url(#pb)"/><path d="M82 146 126 34c70-18 128-4 160 40 24 34 58 32 70 52l8 22Z" fill="#30323a"/><path d="M140 40c50-10 90 0 116 26" fill="none" stroke="#8d92a3" stroke-width="4" stroke-linecap="round"/><path d="M300 66 330 168" stroke="#777b88" stroke-width="5"/><path d="M40 176c0-20 14-30 34-30h272c30 0 50 14 50 34v24H40Z" fill="url(#pb)"/><path d="M74 160h270c20 0 32 8 34 20H62c0-12 4-20 12-20Z" fill="url(#pw)"/><g stroke="#fff3d6" stroke-width="1.6"><path d="M96 162v16M112 162v16M128 162v16M144 162v16M160 162v16M176 162v16M192 162v16M208 162v16M224 162v16M240 162v16M256 162v16M272 162v16M288 162v16M304 162v16M320 162v16"/></g><path d="M22 196h376v36H22Z" fill="url(#pb)"/><path d="M42 204h336v20H42Z" fill="#fafafc"/><path d="M63 204v20M84 204v20M105 204v20M126 204v20M147 204v20M168 204v20M189 204v20M210 204v20M231 204v20M252 204v20M273 204v20M294 204v20M315 204v20M336 204v20M357 204v20" stroke="#9a9ca4" stroke-width="1.5"/><path d="M63 204v12M84 204v12M126 204v12M147 204v12M168 204v12M210 204v12M231 204v12M273 204v12M294 204v12M315 204v12M357 204v12" stroke="#111" stroke-width="10"/><path d="M50 232h26l-8 82H56ZM344 232h26l-6 82h-12ZM204 232h18l-4 66h-10Z" fill="url(#pb)"/><circle cx="62" cy="316" r="7" fill="#c9a24a"/><circle cx="358" cy="316" r="7" fill="#c9a24a"/><path d="M196 298h34M203 298v12M213 298v12M223 298v12" stroke="#c9a24a" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="hd" viewBox="0 0 120 150"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 14 26 72 44 138 66 78 62 20M44 138 82 112 100 84 104 60M66 78 84 48 104 54M26 72 46 74 66 78M42 8 46 74" stroke="#ff453a" stroke-width="4"/><path d="M20 14v0M26 72v0M44 138v0M66 78v0M62 20v0M82 112v0M100 84v0M104 57v0M84 48v0M46 74v0M42 8v0M23 43v0M44 41v0M64 49v0" stroke="#30d158" stroke-width="10"/></g></symbol>
+</defs></svg><style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);font-size:14px}
+.nav .w{display:flex;align-items:center;gap:24px;height:48px}.nav b{font-weight:600;font-size:17px;margin-right:auto}
+.nav a{color:inherit;text-decoration:none;padding:12px 0}.nav a:hover{color:var(--blue)}
+@media(max-width:560px){.nav a{display:none}}
+.top{text-align:center;padding-top:clamp(28px,4vw,52px)}
+.top h1{font-size:clamp(38px,6vw,64px)}.top p{font-size:clamp(18px,2.2vw,22px);color:var(--dim);margin:12px auto 24px;max-width:36em}
+</style>
+<nav class="nav"><div class="w"><b>Air Piano</b><a href="#stage">Play</a><a href="#learn">Learn</a><a href="#privacy">Camera and privacy</a></div></nav>
+<header class="top w"><h1>Pull a string. Hear a piano.</h1><p>Pinch with both hands and pull. How long you make the string decides which of the 88 notes it plays.</p></header>
+<style>
+.stagew{max-width:1240px;margin:22px auto 0;padding-inline:max(12px,3vw)}
+#stage{position:relative;aspect-ratio:16/10;max-height:calc(100vh - 90px);width:100%;border-radius:clamp(22px,3vw,34px);overflow:hidden;background:#111;color:#fff;box-shadow:0 30px 70px -20px #0007;isolation:isolate;user-select:none;-webkit-user-select:none}
+@media(max-width:640px){#stage{aspect-ratio:3/4}}
+#stage.big{position:fixed;inset:0;max-height:none;aspect-ratio:auto;height:100%;border-radius:0;z-index:50}
+#wall,#cam,#cv{position:absolute;inset:0;width:100%;height:100%}
+#wall{transition:background .5s;display:grid;place-items:center}
+#wall svg{width:78%;height:78%;opacity:.3;filter:blur(14px)}
+#cam{object-fit:cover;transform:scaleX(-1);opacity:0;transition:opacity .5s}.live #cam{opacity:1}
+#cv{touch-action:none;cursor:crosshair}#cv.play{cursor:pointer}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0009,#0000 22%,#0000 74%,#000a)}
+.who{position:absolute;left:clamp(16px,2.4vw,28px);top:clamp(14px,2vw,24px);pointer-events:none;text-shadow:0 1px 6px #0008}
+.who b{display:block;font-size:clamp(19px,2.4vw,26px);font-weight:600;line-height:1.15}.who span{font-size:14px;opacity:.85;font-variant-numeric:tabular-nums}
+#note{position:absolute;left:0;right:0;top:clamp(12px,1.8vw,20px);text-align:center;font-size:clamp(30px,4.6vw,52px);font-weight:600;line-height:1.1;pointer-events:none;text-shadow:0 2px 14px #0009}
+.pip{position:absolute;right:clamp(12px,2vw,22px);top:clamp(12px,2vw,20px);width:clamp(66px,11vw,124px);aspect-ratio:4/3;border-radius:16px;background:#f5f5f7;box-shadow:0 8px 24px #0006;display:grid;place-items:center;pointer-events:none;border:2px solid #fff;transition:box-shadow .12s}
+.pip svg{width:84%;height:84%;transition:transform .09s}.pip.hit{box-shadow:0 0 0 5px #30d158aa,0 8px 24px #0006}.pip.hit svg{transform:scale(1.07)}
+.bar{position:absolute;left:50%;bottom:clamp(12px,1.8vw,22px);transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:9px;border-radius:99px;background:#2c2c2eb8;backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);max-width:calc(100% - 20px)}
+.bar button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#ffffff2e;color:#fff;display:grid;place-items:center}
+.bar button:hover{background:#ffffff47}.bar button[aria-pressed=true]{background:#fff;color:#1d1d1f}
+.bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bar #go{width:auto;border-radius:99px;background:#1f8a3b;padding:0 20px 0 15px;display:flex;align-items:center;gap:9px;font-weight:600;font-size:16px;white-space:nowrap}.bar #go:hover{background:#25a047}
+.bar #end{background:#e0291f}.bar #end:hover{background:#ff453a}
+#msg{position:absolute;left:50%;bottom:clamp(92px,11vw,108px);transform:translateX(-50%);width:max-content;max-width:min(88%,460px);background:#1c1c1ee6;border-radius:18px;padding:11px 17px;font-size:15px;line-height:1.4;text-align:center;pointer-events:none}
+.tip{text-align:center;color:var(--dim);max-width:44em;margin:20px auto 0;padding-inline:16px;min-height:3em}
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:820px;margin:18px auto 0;padding:0 16px clamp(48px,7vw,88px);font-size:15px}
+.set label{display:grid;gap:4px;font-weight:500}.set select{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+.set input{height:44px;width:100%;accent-color:var(--blue)}
+@media(max-width:640px){.set{grid-template-columns:1fr 1fr}.set label:first-child{grid-column:1/-1}}
+@media(max-width:400px){.bar{gap:7px}.bar button{width:44px;height:44px}.bar #go{padding:0 14px 0 11px}}
+
+#wall{background:radial-gradient(circle at 50% 30%,#3a3f4d,#0c0d11)}#wall svg{opacity:.22;filter:blur(6px)}
+#mode{display:flex;flex:none;background:#ffffff24;border-radius:99px}#mode button{background:none}#mode button[aria-pressed=true]{background:#fff}
+#log{position:absolute;right:clamp(12px,2vw,22px);bottom:clamp(88px,10vw,104px);width:min(300px,30%);background:#000000b8;border:1px solid #ffffff38;border-radius:14px;padding:10px 12px;font:13px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:0;pointer-events:none}
+#log header{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ffffff30;padding-bottom:5px;margin-bottom:5px}#log ol{margin:0;padding:0;list-style:none}#log li{display:flex;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden}#log li span:last-child{color:#7ee2a0}#log li:not(:last-child){opacity:.6}
+#keys{position:relative;height:clamp(84px,11vw,130px);min-width:860px;touch-action:pan-x;cursor:pointer}
+#keys i{position:absolute;top:0;border-radius:0 0 5px 5px}#keys .k{height:100%;background:linear-gradient(#f1f1f4,#fff);border:1px solid #c7c7cc}#keys .b{height:62%;background:linear-gradient(#444,#111);z-index:1;border-radius:0 0 4px 4px}
+#keys .has::after{content:"";position:absolute;left:50%;bottom:9px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#0a84ff}#keys .on{background:#0a84ff}#keys .on::after{background:#fff}
+.kw{overflow-x:auto;max-width:1240px;margin:16px auto 0;padding-inline:max(12px,3vw)}
+.set{margin-top:26px}.sm{display:none}
+@media(max-width:820px){#log{display:none}}@media(max-width:380px){.bar #go svg{display:none}}
+@media(max-width:640px){.lg{display:none}.sm{display:inline}#mute,#big:not([aria-pressed=true]){display:none}.set label:first-child{grid-column:auto}.bar{gap:7px}.bar button{width:44px;height:44px}.bar #go{padding:0 14px 0 11px}}
+</style>
+<main><div class="stagew"><section id="stage" aria-label="Video call with your piano">
+<div id="wall"><svg aria-hidden="true"><use href="#piano"/></svg></div><video id="cam" playsinline muted></video><div class="shade"></div>
+<canvas id="cv" aria-label="String drawing and playing area"></canvas>
+<div class="who"><b>Piano</b><span id="stat">Touch to play</span></div><div id="note" aria-hidden="true"></div>
+<div class="pip" id="pip"><svg aria-hidden="true"><use href="#piano"/></svg></div>
+<div id="log" aria-hidden="true" hidden><header><b>Live tracking</b><span id="fps"></span></header><div id="sum"></div><ol id="ev"></ol></div>
+<div id="msg" role="status" hidden></div>
+<div class="bar">
+<button id="mute" aria-label="Mute sound" aria-pressed="false" title="Mute"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+<div id="mode" role="group" aria-label="Touch mode"><button id="mDraw" aria-label="Draw strings" title="Draw strings"><svg viewBox="0 0 24 24"><path d="m5 19 1-4L16 5l3 3L9 18Zm9-12 3 3"/></svg></button><button id="mPlay" aria-label="Play strings" title="Play strings"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button></div>
+<button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 4.5 9.5 9 14M5 9.500h9a5 5 0 0 1 0 10h-3"/></svg></button>
+<button id="clear" aria-label="Clear all strings" title="Clear all strings"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.500h5V7M6.5 7l1 12.500h9l1-12.500M10.5 11v5M13.5 11v5"/></svg></button>
+<button id="go"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="12.5" height="11" rx="3"/><path d="m15 11 6-3.5v9L15 13"/></svg><span><span class="lg">Start camera</span><span class="sm">Camera</span></span></button>
+<button id="big" aria-label="Expand call" aria-pressed="false" title="Expand"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+<button id="end" aria-label="End call and turn camera off" title="End" hidden><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div></section></div>
+<div class="kw" id="kw"><div id="keys" role="img" aria-label="Piano keyboard. Dots mark notes you have a string for."></div></div>
+<p class="tip" id="tip"></p>
+<div class="set"><label>Range<select id="range"><option value="21,108">All 88 keys</option><option value="36,96">Five octaves</option><option value="48,84">Three octaves, easiest</option></select></label><label>Notes<select id="scale"><option value="">Every note</option><option value="0,2,4,5,7,9,11">C major</option><option value="9,11,0,2,4,5,7">A minor</option><option value="7,9,11,0,2,4,6">G major</option><option value="0,2,4,7,9">Pentatonic</option></select></label><label>Play with<select id="tips"><option value="all">All fingers</option><option value="one">Index fingers</option></select></label><label>Pedal<select id="pedal"><option value="1">Down, notes ring</option><option value="0">Up, notes stop</option></select></label><label>Sensitivity<input id="sens" type="range" min="50" max="180" value="100"></label><label>Volume<input id="vol" type="range" min="0" max="100" value="85"></label></div>
+<style>
+#learn{background:var(--soft);padding-block:clamp(52px,7vw,96px)}
+#learn h2,#privacy h2{font-size:clamp(32px,4.6vw,48px);max-width:18em}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}.steps article{background:var(--bg);border-radius:28px;overflow:hidden}
+.steps svg{display:block;width:100%;height:auto;background:#17181c}.steps div{padding:22px 26px 28px}.steps h3{font-size:24px;margin-bottom:8px}.steps p{color:var(--dim)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px;margin-top:40px}
+#privacy{padding-block:clamp(52px,7vw,96px)}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px;margin-top:32px}.three h3,.more h3{font-size:21px;margin-bottom:8px}.three p,.more p{color:var(--dim)}
+footer{background:var(--soft);color:var(--dim);font-size:14px;padding-block:22px}footer a{color:inherit}
+</style>
+<section id="learn"><div class="w"><h2>Three moves to learn.</h2><div class="steps">
+<article><svg viewBox="0 0 360 210" aria-hidden="true"><use href="#hd" x="6" y="36" width="104" height="130"/><use href="#hd" transform="translate(354 36) scale(-1 1)" width="104" height="130"/><path d="M96 86H264" stroke="#8fd0ff" stroke-width="12" opacity=".3" stroke-linecap="round"/><path d="M96 86H264" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="180" y="68" fill="#fff" font-size="20" font-weight="600" text-anchor="middle">G♯4</text></svg><div><h3>Pull</h3><p>Touch thumb to index finger on both hands and pull apart. The note shows as you stretch. Open your fingers to leave the string there.</p></div></article>
+<article><svg viewBox="0 0 360 210" aria-hidden="true" font-size="17" font-weight="600" fill="#fff"><g stroke="#8fd0ff" stroke-width="12" opacity=".3" stroke-linecap="round"><path d="M40 52h60M40 104h140M40 156h230"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M40 52h60M40 104h140M40 156h230"/></g><text x="116" y="58">High</text><text x="196" y="110">Middle</text><text x="286" y="162">Low</text></svg><div><h3>Play</h3><p>Open your hand and pass your fingertips through a string. Faster is louder. Short strings play high and long ones play low, as in a real piano.</p></div></article>
+<article><svg viewBox="0 0 360 210" aria-hidden="true"><path d="M50 118H186" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M186 118H232" stroke="#8fd0ff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/><circle cx="50" cy="118" r="6" fill="#fff"/><use href="#hd" transform="translate(336 68) scale(-1 1)" width="104" height="130"/><text x="118" y="98" fill="#fff" font-size="20" font-weight="600" text-anchor="middle">C5 → A4</text></svg><div><h3>Change</h3><p>Pinch one end with one hand to stretch it to a new note. Pinch the middle to move it. Pinch an end twice, quickly, to make the string disappear.</p></div></article>
+</div><div class="more"><div><h3>By touch or mouse</h3><p>In draw mode, drag on empty space to make a string, and drag its ends or middle to change it. Double-tap an end to remove it. In play mode, tap or swipe across strings.</p></div><div><h3>By keyboard</h3><p>Keys 1 to 9 play your strings from lowest to highest. Command or Control Z undoes.</p></div><div><h3>Notes hard to hit?</h3><p>Choose a smaller range or a scale. Fewer notes share the same space, so each one is easier to find.</p></div></div></div></section>
+<section id="privacy"><div class="w"><h2>Your camera stays on your screen.</h2><div class="three"><div><h3>Nothing is uploaded</h3><p>Hand tracking runs in your browser. No video is recorded, saved or sent.</p></div><div><h3>Best on a computer</h3><p>It also runs in phone browsers, but a laptop gives your hands more room. Sit an arm’s length or more from the camera, with light on your hands. The first camera start loads about 16 MB.</p></div><div><h3>No camera? Still plays</h3><p>Touch, mouse and keyboard work everywhere. Drag to draw strings, then tap or swipe to play them.</p></div></div></div></section></main>
+<footer><div class="w">Hand tracking by MediaPipe Hands. Piano sound: Salamander Grand Piano V3 by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened and converted to MP3.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),stage=$('stage'),cv=$('cv'),g=cv.getContext('2d'),cam=$('cam');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),now=()=>performance.now()/1000,H2=Math.hypot;
+const NN=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],nm=m=>NN[m%12]+(Math.floor(m/12)-1),hz=m=>440*2**((m-69)/12);
+let store={};try{store=JSON.parse(localStorage.getItem('airPiano')||'{}')}catch{}
+const save=()=>{try{localStorage.setItem('airPiano',JSON.stringify(store))}catch{}};
+let W=1,H=1,muted=false,live=false,mode='draw',notes=[],S=[],past=[],uid=0;
+
+/* ---------- piano sound: 30 recorded notes, shifted at most a step or so ---------- */
+let ac,out,wet,vo=[],smp={};
+const FILES=['A0','C1','Ds1','Fs1','A1','C2','Ds2','Fs2','A2','C3','Ds3','Fs3','A3','C4','Ds4','Fs4','A4','C5','Ds5','Fs5','A5','C6','Ds6','Fs6','A6','C7','Ds7','Fs7','A7','C8'],raw={};
+FILES.forEach((f,i)=>{raw[21+i*3]=fetch(new URL('piano/'+f+'.mp3',document.baseURI)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)});
+function audio(){
+ if(ac){if(ac.state!=='running')ac.resume();return}
+ ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+ out=ac.createGain();const c=ac.createDynamicsCompressor();c.threshold.value=-12;c.ratio.value=4;c.attack.value=.003;out.connect(c).connect(ac.destination);
+ const sr=ac.sampleRate,ir=ac.createBuffer(2,sr*1.8,sr);for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3.4}
+ const v=ac.createConvolver();v.buffer=ir;wet=ac.createGain();wet.gain.value=.13;wet.connect(v).connect(out);setVol();
+ for(const m in raw)raw[m].then(async b=>{if(!b)return;const a=await ac.decodeAudioData(b),d=a.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.004)i++;smp[m]={a,o:Math.max(0,i/a.sampleRate-.002)}}).catch(()=>{});
+}
+const setVol=()=>{if(out)out.gain.setTargetAtTime(muted?0:($('vol').value/100)**1.6*2.6,ac.currentTime,.015)};
+function piano(m,v,soft){
+ if(!ac)return;const t=ac.currentTime,e=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900+v*v*14000+hz(m)*2;lp.connect(e);e.connect(out);e.connect(wet);e.gain.value=(.12+.88*v)*(soft?.35:1);
+ let b=null;for(const k in smp)if(b===null||Math.abs(k-m)<Math.abs(b-m))b=+k;let src;
+ if(b!==null&&Math.abs(b-m)<8){src=ac.createBufferSource();src.buffer=smp[b].a;src.playbackRate.value=2**((m-b)/12);src.connect(lp);src.start(t,smp[b].o)}
+ else{const f=hz(m);[1,2,3,4,5].forEach(k=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f*k*(1+.0004*k*k);a.gain.setValueAtTime(.3/k**1.6,t);a.gain.exponentialRampToValueAtTime(.0002,t+3/k);o.connect(a).connect(lp);o.start(t);o.stop(t+3);src=o})}
+ vo.filter(x=>x.m===m||x.soft).forEach(x=>x.e.gain.setTargetAtTime(0,t,.05));
+ const x={m,e,soft};vo.push(x);src.onended=()=>{e.disconnect();vo=vo.filter(y=>y!==x)};
+ if(soft)e.gain.setTargetAtTime(0,t+.16,.08);else if($('pedal').value==='0')e.gain.setTargetAtTime(0,t+.35,.09);
+ if(vo.length>28)vo.shift().e.gain.setTargetAtTime(0,t,.05);
+}
+
+/* ---------- strings: centre, angle and note; the note fixes the length ---------- */
+const U=()=>Math.min(W,H*1.7),L0=()=>.07*U(),L1=()=>.82*U();
+const setNotes=()=>{const[a,b]=$('range').value.split(',').map(Number),sc=$('scale').value?$('scale').value.split(',').map(Number):null;notes=[];for(let m=b;m>=a;m--)if(!sc||sc.includes(m%12))notes.push(m)};
+const noteFor=L=>notes[clamp(Math.round((L-L0())/(L1()-L0())*(notes.length-1)),0,notes.length-1)];
+const lenOf=m=>{let i=notes.indexOf(m);if(i<0){i=notes.findIndex(n=>n<m);if(i<0)i=notes.length-1}return L0()+(L1()-L0())*i/(notes.length-1)};
+const ends=s=>{const l=lenOf(s.m)/2,c=Math.cos(s.a)*l,d=Math.sin(s.a)*l,x=s.x*W,y=s.y*H;return[x-c,y-d,x+c,y+d]};
+const from=(ax,ay,bx,by,m)=>{let a=Math.atan2(by-ay,bx-ax);const l=lenOf(m)/2;return{x:(ax+Math.cos(a)*l)/W,y:(ay+Math.sin(a)*l)/H,a,m}};
+const pack=()=>S.map(s=>({x:s.x,y:s.y,a:s.a,m:s.m})),mk=s=>({...s,id:++uid,amp:0,t:0,born:now()});
+const snap=()=>{past.push(pack());if(past.length>60)past.shift()},keep=()=>{store.s=pack();save();dots()};
+function strike(s,v,x,y){const t=now();if(t-(s.last||0)<.1)return;s.last=t;audio();piano(s.m,v);s.amp=4+v*12;s.t=t;show(nm(s.m),1);press(s.m);if(!calm)for(let i=0;i<8;i++)parts.push({x,y,vx:(Math.random()-.5)*220,vy:(Math.random()-.7)*220,l:1,c:col(s.m)});if(live)ev('string '+nm(s.m),'play')}
+const col=m=>`hsl(${190+(108-m)*1.3} 100% 74%)`;
+
+/* grabbing: an end retunes, the middle moves, two pinches (or an empty drag) make a new string */
+function grab(x,y,r){
+ let b=null,bd=r;for(const s of S){const e=ends(s);for(const k of[0,1]){const d=H2(x-e[k*2],y-e[k*2+1]);if(d<bd){bd=d;b={k:'end',s,e:k,ax:e[2-k*2],ay:e[3-k*2],x,y,x0:x,y0:y,dx:e[k*2]-x,dy:e[k*2+1]-y,at:now()}}}}
+ if(b)return b;bd=r*.75;for(const s of S){const p=near(s,x,y);if(p.u>.2&&p.u<.8&&Math.abs(p.d)<bd){bd=Math.abs(p.d);b={k:'move',s,ox:s.x*W-x,oy:s.y*H-y,x,y}}}
+ return b;
+}
+const near=(s,x,y)=>{const[a,b,c,d]=ends(s),l=H2(c-a,d-b)||1;return{u:((x-a)*(c-a)+(y-b)*(d-b))/l/l,d:((x-a)*(d-b)-(y-b)*(c-a))/l}};
+let lastTick=0;
+function preview(d,m){if(m===d.m)return;d.m=m;show(nm(m));const t=now();if(t-lastTick>.07){lastTick=t;piano(m,.4,1)}}
+/* two quick pinches (or taps) on the same end delete the string */
+let tap=null;
+function twice(d,gapMax){return tap&&tap.s===d.s&&tap.e===d.e&&now()-tap.t<gapMax}
+function remove(s){past.push(pack());S=S.filter(q=>q!==s);tap=null;keep();show('');ev('end pinched twice','remove '+nm(s.m));say(nm(s.m)+' removed. Undo brings it back.',1800)}
+function drag(d,x,y){if(d.k==='end'){if(!d.go&&H2(x-d.x0,y-d.y0)<(d.thr||0))return;d.go=1;x+=d.dx;y+=d.dy}d.x=x;d.y=y;if(d.k==='move'){d.s.x=(x+d.ox)/W;d.s.y=(y+d.oy)/H;return}
+ const L=H2(x-d.ax,y-d.ay);d.L=L;if(L>L0()*.55)preview(d,noteFor(L))}
+const bin=()=>({x:W<640?44:62,y:H-(W<640?118:128),r:W<640?30:40}),inBin=d=>{const b=bin();return H2(d.x-b.x,d.y-b.y)<b.r*1.35};
+function drop(d){
+ if(d.k==='end'&&!d.go){if(now()-d.at<.6)tap={s:d.s,e:d.e,t:now()};return}
+ if(d.was)past.push(d.was);
+ if(d.k==='move'){if(inBin(d)){S=S.filter(s=>s!==d.s);ev('string '+nm(d.s.m),'remove')}keep();return}
+ if(!(d.L>L0()*.55)){if(d.was)past.pop();return}
+ const n=from(d.ax,d.ay,d.x,d.y,d.m);if(d.k==='end'){Object.assign(d.s,n);ev('end let go','now '+nm(d.m))}else{S.push(d.s=mk(n));ev('pinch let go','keep '+nm(d.m))}
+ keep();d.s.last=0;strike(d.s,.6,(d.ax+d.x)/2,(d.ay+d.y)/2);d.s.quiet=now()+.35;
+}
+const parts=[];let flashT=0,shown='';
+function show(t,hit){if(t!==shown)$('note').textContent=shown=t;if(hit){$('pip').classList.add('hit');clearTimeout(flashT);flashT=setTimeout(()=>$('pip').classList.remove('hit'),130)}}
+
+/* ---------- keyboard strip ---------- */
+const KE={};{let w=0;const ww=100/52;for(let m=21;m<=108;m++){const e=document.createElement('i'),bl=[1,3,6,8,10].includes(m%12);e.className=bl?'b':'k';e.dataset.m=m;if(bl){e.style.left=(w-.3)*ww+'%';e.style.width=.6*ww+'%'}else{e.style.left=w*ww+'%';e.style.width=ww+'%';w++}$('keys').append(e);KE[m]=e}}
+function press(m){const e=KE[m];if(!e)return;e.classList.add('on');clearTimeout(e.z);e.z=setTimeout(()=>e.classList.remove('on'),260)}
+const dots=()=>{const h=new Set(S.map(s=>s.m));for(const m in KE)KE[m].classList.toggle('has',h.has(+m))};
+$('keys').addEventListener('click',e=>{const m=+e.target.dataset?.m;if(m){audio();piano(m,.65);press(m);show(nm(m),1)}});
+
+/* ---------- touch and mouse ---------- */
+const T=new Map(),rel=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+cv.addEventListener('pointerdown',e=>{audio();try{cv.setPointerCapture(e.pointerId)}catch{}const[x,y]=rel(e),p={x,y,x0:x,y0:y,sd:{},ts:e.timeStamp/1000};T.set(e.pointerId,p);
+ if(mode==='draw'){p.d=grab(x,y,e.pointerType==='mouse'?18:30)||{k:'new',ax:x,ay:y,x,y};p.d.was=pack()}else{let b=null,bd=24;for(const s of S){const q=near(s,x,y);if(q.u>-.02&&q.u<1.02&&Math.abs(q.d)<bd){bd=Math.abs(q.d);b=s}}if(b)strike(b,.7,x,y);cross(p,x,y,0)}});
+cv.addEventListener('pointermove',e=>{const p=T.get(e.pointerId);if(!p)return;for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const[x,y]=rel(q),t=q.timeStamp/1000,dt=Math.max(.004,t-p.ts);p.ts=t;if(p.d){if(p.go||(p.go=H2(x-p.x0,y-p.y0)>7))drag(p.d,x,y)}else cross(p,x,y,1.5,H2(x-p.x,y-p.y)/H/dt);p.x=x;p.y=y}});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{const p=T.get(e.pointerId);T.delete(e.pointerId);if(!p?.d)return;if(p.go)drop(p.d);else if(p.d.s){if(p.d.k==='end'){if(twice(p.d,.5))return remove(p.d.s);drop(p.d)}strike(p.d.s,.7,p.x,p.y)}});
+/* a fingertip p moved to x,y: strike every string it went through */
+function cross(p,x,y,m,sp){
+ for(const s of S){const n=near(s,x,y),o=p.sd[s.id],sg=n.d>0?1:-1;
+  if(!o){p.sd[s.id]={g:sg,d:n.d,u:n.u};continue}
+  if(sg!==o.g&&Math.abs(n.d)>m){const k=o.d/(o.d-n.d||1),u=o.u+(n.u-o.u)*clamp(k,0,1);o.g=sg;if(u>-.02&&u<1.02&&!(s.quiet>now()))strike(s,clamp(.18+(sp||.5)*$('sens').value/100/3.2,.2,1),x,y)}
+  o.d=n.d;o.u=n.u}
+}
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&stage.classList.contains('big'))return big(false);
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();return undo()}
+ if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||e.target.closest('select,input'))return;
+ const n=+e.key;if(n>=1&&n<=9){const s=[...S].sort((a,b)=>a.m-b.m)[n-1];if(s)strike(s,.7,s.x*W,s.y*H)}
+});
+
+/* ---------- hands ---------- */
+let HD=[],lastRes=0,gapR=.05,pair=null;const stale=()=>.3+gapR*2.5;
+const log=[];let logDirty=true;function ev(a,b){log.push([a,b]);if(log.length>6)log.shift();logDirty=true}
+function letGo(p){if(p.d){drop(p.d);p.d=null}if(pair&&pair.h.includes(p)){const d=pair;pair=null;const[a,b]=d.h.map(h=>h.tight||[h.x,h.y]);d.ax=a[0];d.ay=a[1];d.was=pack();drag(d,b[0],b[1]);drop(d);d.h.forEach(h=>h.used=1)}}
+function cancelHands(){pair=null;HD.forEach(p=>{if(p.d){drop(p.d);p.d=null}})}
+function onHands(res){
+ if(!live)return;const t=now(),vw=cam.videoWidth||16,vh=cam.videoHeight||9,s=Math.max(W/vw,H/vh),ox=(W-vw*s)/2,oy=(H-vh*s)/2;gapR=lastRes&&t-lastRes<3?.8*gapR+.2*(t-lastRes):gapR;lastRes=t;
+ const old=HD.slice(),next=[];
+ (res.multiHandLandmarks||[]).forEach(lm=>{
+  const L=lm.map(q=>[ox+(1-q.x)*vw*s,oy+q.y*vh*s]),c=L[9];let bi=-1,bd=.4*H;old.forEach((o,i)=>{const d=H2(o.L[9][0]-c[0],o.L[9][1]-c[1]);if(d<bd){bd=d;bi=i}});
+  if(next.some(n=>H2(n.L[9][0]-c[0],n.L[9][1]-c[1])<.05*H))return;
+  let p=bi>=0?old.splice(bi,1)[0]:null;if(!p){p={tip:[0,1,2,3,4].map(i=>({x:L[4+i*4][0],y:L[4+i*4][1],sd:{}})),x:L[8][0],y:L[8][1],t};ev('new hand','follow it')}
+  const dt=clamp(t-p.t,.008,.25);p.t=t;p.L=L;
+  const palm=Math.max(H2(L[0][0]-c[0],L[0][1]-c[1]),H2(L[5][0]-L[17][0],L[5][1]-L[17][1])*1.3),gap=H2(L[4][0]-L[8][0],L[4][1]-L[8][1])/palm;p.gap=gap;
+  const mx=(L[4][0]+L[8][0])/2,my=(L[4][1]+L[8][1])/2,q=H2(mx-p.x,my-p.y)/H/dt,a=clamp(.3+q*.55,.3,1);p.x+=a*(mx-p.x);p.y+=a*(my-p.y);
+  if(p.pin){if(gap<.3||!p.tight)p.tight=[p.x,p.y];if(gap>.42){p.pin=0;letGo(p);p.used=0;p.rest=t+.25;ev('fingers open','let go')}}
+  else if(gap<.24){if(++p.n>=2||gap<.17){p.pin=1;p.used=0;p.tight=[mx,my];p.x=mx;p.y=my;p.at=t;ev('fingers touch, gap '+gap.toFixed(2),'pinch')}}else p.n=0;
+  p.tip.forEach((f,i)=>{const[X,Y]=L[4+i*4],v=H2(X-f.x,Y-f.y)/H/dt,k=clamp(.4+v*.6,.4,1),nx=f.x+k*(X-f.x),ny=f.y+k*(Y-f.y);
+   if(p.pin||gap<.42&&i<2||t<p.rest||($('tips').value==='one'&&i!==1))f.sd={};else cross(f,nx,ny,H*.007,v);f.x=nx;f.y=ny});
+  next.push(p)});
+ old.forEach(p=>{if(t-p.t<Math.max(.18,gapR*2))next.push(p);else{letGo(p);ev('hand left the picture','let it go')}});
+ HD=next;
+ const pins=HD.filter(p=>p.pin&&!p.d&&!p.used);
+ if(!pair)for(const p of pins)if(!p.tried||p.tried!==p.at){p.tried=p.at;let d=grab(p.x,p.y,H*.05);if(tap&&t-tap.t<1&&S.includes(tap.s)){const e=ends(tap.s);if(H2(p.x-e[tap.e*2],p.y-e[tap.e*2+1])<H*.09){p.used=1;remove(tap.s);continue}}if(d)d.thr=H*.03;if(d&&!HD.some(h=>h!==p&&h.d?.s===d.s)){d.was=pack();p.d=d;audio();ev('string '+nm(d.s.m),d.k==='end'?'stretch':'move')}}
+ const free=pins.filter(p=>!p.d);if(!pair&&free.length===2){free.sort((a,b)=>a.x-b.x);pair={k:'new',h:free};audio();ev('both hands pinch','pull a string')}
+ if(pair){const[a,b]=pair.h;pair.ax=a.x;pair.ay=a.y;drag(pair,b.x,b.y)}
+ for(const p of HD)if(p.d)drag(p.d,p.x,p.y);
+}
+const LINKS=[[0,1,2,3,4],[0,5,6,7,8],[5,9,13,17],[9,10,11,12],[13,14,15,16],[0,17,18,19,20],[0,9]];
+let hands,stream,call=0,busy=false;
+const say=(t,ms)=>{$('msg').hidden=!t;$('msg').textContent=t||'';clearTimeout(say.t);if(ms)say.t=setTimeout(()=>$('msg').hidden=true,ms)};
+const V=f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'+f;
+const loadJS=u=>new Promise((y,n)=>{const s=document.createElement('script');s.src=u;s.onload=y;s.onerror=()=>n(Error('load '+u));document.head.append(s)});
+async function tracker(){
+ if(hands)return;const lite=matchMedia('(pointer:coarse)').matches,model=lite?'hand_landmark_lite.tflite':'hand_landmark_full.tflite';
+ const fs=[['hands_solution_simd_wasm_bin.wasm',6026259],['hands_solution_packed_assets.data',4326731],[model,lite?2071408:5478688]],tot=fs.reduce((a,f)=>a+f[1],0);let got=0;
+ await Promise.all(fs.map(async([f])=>{const r=await fetch(V(f));if(!r.ok)throw Error(f+' '+r.status);if(!r.body)return r.arrayBuffer();const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;got+=value.length;say('Loading hand tracking, '+Math.min(99,Math.round(got/tot*100))+'%')}}));
+ say('Getting ready to follow your hands');if(!window.Hands)await loadJS(V('hands.js'));
+ const h=new Hands({locateFile:f=>V(f)});h.setOptions({maxNumHands:2,modelComplexity:lite?0:1,minDetectionConfidence:.6,minTrackingConfidence:.5});h.onResults(onHands);
+ await h.initialize();hands=h;
+}
+async function start(){
+ if(busy)return;busy=true;audio();const id=++call;$('go').disabled=true;say('Allow the camera to begin');
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(Error(),{name:'NotAllowedError'});
+  const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:960},height:{ideal:540},frameRate:{ideal:60,min:15},facingMode:'user'},audio:false}).catch(e=>{if(e.name==='OverconstrainedError')return navigator.mediaDevices.getUserMedia({video:true});throw e});
+  stream=s;cam.srcObject=s;await cam.play();s.getVideoTracks()[0].onended=()=>stop('The camera was disconnected.');
+  stage.classList.add('live');live=true;$('go').hidden=true;$('end').hidden=false;t0=Date.now();$('log').hidden=false;ev('camera on','look for hands');tips();
+  await tracker();if(id!==call)return;say('Pinch with both hands, then pull apart',5000);loop(id);
+ }catch(e){console.warn(e);
+  const m=e.name==='NotAllowedError'?'The camera is blocked. Allow it for this site in your browser’s settings, then try again. Touch still works.':e.name==='NotFoundError'?'No camera found. Touch, mouse and keyboard still work.':e.name==='NotReadableError'?'Another app is using the camera. Close it and try again.':'Hand tracking couldn’t load. Touch, mouse and keyboard still work.';
+  if(id===call){stop();say(m,9000)}
+ }finally{busy=false;$('go').disabled=false}
+}
+async function loop(id){let last=-1;while(live&&id===call){if(cam.currentTime!==last&&cam.readyState>=2&&!document.hidden){last=cam.currentTime;try{await hands.send({image:cam})}catch(e){console.warn(e);stop('Hand tracking stopped. Start the camera to try again.');return}}await new Promise(r=>requestAnimationFrame(r))}}
+function stop(m){call++;live=false;stream?.getTracks().forEach(t=>t.stop());stream=null;cam.srcObject=null;HD=[];cancelHands();stage.classList.remove('live');$('go').hidden=false;$('end').hidden=true;$('log').hidden=true;tips();say(m,6000)}
+
+
+/* ---------- drawing ---------- */
+let t0=0,lastF=now(),lastLog=0;
+const FN='-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif';
+function lay(){const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+function tag(s,x,y,px){g.font=`600 ${px}px ${FN}`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#000a';g.strokeText(s,x,y);g.fillStyle='#fff';g.fillText(s,x,y)}
+function wire(a,b,c,d,m,s,t,hot){
+ const l=H2(c-a,d-b)||1,nx=-(d-b)/l,ny=(c-a)/l,age=s?t-s.t:9,amp=calm||!s?0:s.amp*Math.exp(-age*4),gl=hot?1:s?Math.min(1,s.amp*Math.exp(-age*2.2)/9):0,C=col(m),w=2.2+(m<60?(60-m)*.045:0);
+ const path=()=>{g.beginPath();g.moveTo(a,b);if(amp>.2)for(let k=1;k<=22;k++){const u=k/22,o=amp*Math.sin(Math.PI*u)*Math.sin(age*72+u*2);g.lineTo(a+(c-a)*u+nx*o,b+(d-b)*u+ny*o)}else g.lineTo(c,d)};
+ g.lineCap='round';path();g.strokeStyle=C;g.lineWidth=w+12;g.globalAlpha=.13+.3*gl;g.stroke();g.lineWidth=w+5;g.globalAlpha=.3+.45*gl;g.stroke();g.globalAlpha=1;path();g.lineWidth=w;g.strokeStyle='#fff';g.stroke();
+ for(const[x,y]of[[a,b],[c,d]]){g.beginPath();g.arc(x,y,w+2.6,0,7);g.fillStyle='#fff';g.fill()}
+ const up=ny>0?-1:1;tag(nm(m),(a+c)/2+nx*up*(hot?28:17),(b+d)/2+ny*up*(hot?28:17),hot?26:W<560?14:16);
+}
+function frame(){
+ const t=now(),dt=Math.min(.05,t-lastF);lastF=t;g.clearRect(0,0,W,H);
+ if(live&&t-lastRes>stale()*2&&HD.length){cancelHands();HD=[]}
+ const ds=[...HD.map(p=>p.d),...[...T.values()].map(p=>p.go?p.d:null)].filter(Boolean),hid=new Set(ds.filter(d=>d.k==='end'&&d.go).map(d=>d.s));
+ for(const s of S)if(!hid.has(s))wire(...ends(s),s.m,s,t,ds.some(d=>d.s===s));
+ if(pair)ds.push(pair);
+ if(tap&&t-tap.t<1&&S.includes(tap.s)){const e=ends(tap.s);g.beginPath();g.arc(e[tap.e*2],e[tap.e*2+1],15,0,7);g.lineWidth=3;g.strokeStyle='#ff453a';g.stroke()}
+ if(!S.length&&!ds.length&&$('msg').hidden)tag(live?'Pinch both hands and pull':'Drag to draw your first string',W/2,H*.46,W<560?18:24);
+ for(const d of ds)if(d.k!=='move'&&d.m)wire(d.ax,d.ay,d.x,d.y,d.m,null,t,1);
+ if(ds.some(d=>d.k==='move')){const b=bin(),on=ds.some(d=>d.k==='move'&&inBin(d));g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fillStyle=on?'#ff453a':'#1c1c1ed0';g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke();g.save();g.translate(b.x-12,b.y-12);g.lineWidth=1.9;g.stroke(new Path2D('M4.5 7h15M9.5 7V4.500h5V7M6.5 7l1 12.500h9l1-12.500M10.5 11v5M13.5 11v5'));g.restore()}
+ for(const p of HD){g.lineCap='round';g.lineJoin='round';g.strokeStyle='#ff453a';g.lineWidth=2.4;for(const c of LINKS){g.beginPath();c.forEach((k,i)=>g[i?'lineTo':'moveTo'](...p.L[k]));g.stroke()}
+  p.L.forEach(q=>{g.beginPath();g.arc(q[0],q[1],4.2,0,7);g.fillStyle='#9dff5c';g.fill()});
+  if(p.pin){g.beginPath();g.arc(p.x,p.y,13,0,7);g.lineWidth=3;g.strokeStyle='#fff';g.stroke()}}
+ for(let i=parts.length;i--;){const p=parts[i];p.l-=dt*2.6;if(p.l<=0){parts.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;g.globalAlpha=p.l;g.beginPath();g.arc(p.x,p.y,2.6,0,7);g.fillStyle=p.c;g.fill()}g.globalAlpha=1;
+ if(live){const s=Math.floor((Date.now()-t0)/1000),v=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if($('stat').textContent!==v)$('stat').textContent=v;
+  if(logDirty&&t-lastLog>.12||t-lastLog>.6){lastLog=t;logDirty=false;$('fps').textContent=(HD.length||lastRes?Math.round(1/gapR):0)+' fps';$('sum').textContent=`hands ${HD.length}  points ${HD.length*21}  strings ${S.length}`;$('ev').replaceChildren(...log.map(r=>{const li=document.createElement('li');r.forEach(x=>{const q=document.createElement('span');q.textContent=x;li.append(q)});return li}))}}
+ requestAnimationFrame(frame);
+}
+
+/* ---------- controls ---------- */
+function undo(){if(!past.length)return say('Nothing to undo',1500);S=past.pop().map(mk);keep()}
+function setMode(m){mode=m;$('mDraw').setAttribute('aria-pressed',m==='draw');$('mPlay').setAttribute('aria-pressed',m==='play');cv.classList.toggle('play',m==='play');tips()}
+function tips(){$('mode').hidden=live;$('tip').textContent=live?'Pinch both hands and pull to make a string. Open your hands and pass your fingertips through the strings to play. Pinch an end twice to remove one.':mode==='draw'?'Drag anywhere to draw a string: short is high, long is low. Drag an end to retune it, tap a string to hear it, or double-tap an end to remove it.':'Tap a string, or swipe across several. Switch to the pencil to draw more.';if(!live)$('stat').textContent='Touch to play'}
+$('mDraw').onclick=()=>setMode('draw');$('mPlay').onclick=()=>setMode('play');$('undo').onclick=undo;
+$('clear').onclick=()=>{if(!S.length)return;snap();S=[];keep();show('');say('Strings cleared. Undo brings them back.',2500)};
+if(matchMedia('(max-width:640px)').matches&&!store.range)$('range').value='48,84';
+for(const k of['range','scale','tips','pedal','sens','vol']){if(store[k]!=null)$(k).value=store[k];$(k).addEventListener('input',()=>{store[k]=$(k).value;save();if(k==='vol')setVol();if(k==='range'||k==='scale'){setNotes();snap();S.forEach(s=>{if(!notes.includes(s.m))s.m=notes.reduce((a,b)=>Math.abs(b-s.m)<Math.abs(a-s.m)?b:a)});keep()}})}
+$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);setVol()};
+function big(on){stage.classList.toggle('big',on);$('big').setAttribute('aria-pressed',on);document.body.style.overflow=on?'hidden':'';if(on)stage.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});lay()}
+$('big').onclick=()=>big(!stage.classList.contains('big'));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&stage.classList.contains('big'))big(false)});
+$('go').onclick=start;$('end').onclick=()=>stop('Call ended. The camera is off.');
+const ro=new ResizeObserver(lay);ro.observe(stage);lay();setNotes();if(Array.isArray(store.s))S=store.s.filter(s=>[s.x,s.y,s.a,s.m].every(Number.isFinite)).map(mk);dots();setMode('draw');
+$('kw').scrollLeft=($('kw').scrollWidth-$('kw').clientWidth)*.55;
+frame();globalThis.air={onHands,state:()=>({S:pack(),n:notes.length,HD:HD.length,shown,smp:Object.keys(smp).length,log:log.slice(),pair:!!pair}),fakeLive(v){live=v;lastRes=now();tips()}};
+}
+</script></body></html>
