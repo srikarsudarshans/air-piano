@@ -246,11 +246,11 @@ const say=(t,ms)=>{$('msg').hidden=!t;$('msg').textContent=t||'';clearTimeout(sa
 const V=f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'+f;
 const loadJS=u=>new Promise((y,n)=>{const s=document.createElement('script');s.src=u;s.onload=y;s.onerror=()=>n(Error('load '+u));document.head.append(s)});
 async function tracker(){
- if(hands)return;const lite=matchMedia('(pointer:coarse)').matches,model=lite?'hand_landmark_lite.tflite':'hand_landmark_full.tflite';
+ if(hands)return;const lite=light||matchMedia('(pointer:coarse)').matches,model=lite?'hand_landmark_lite.tflite':'hand_landmark_full.tflite';
  const fs=[['hands_solution_simd_wasm_bin.wasm',6026259],['hands_solution_packed_assets.data',4326731],[model,lite?2071408:5478688]],tot=fs.reduce((a,f)=>a+f[1],0);let got=0;
  await Promise.all(fs.map(async([f])=>{const r=await fetch(V(f));if(!r.ok)throw Error(f+' '+r.status);if(!r.body)return r.arrayBuffer();const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;got+=value.length;say('Loading hand tracking, '+Math.min(99,Math.round(got/tot*100))+'%')}}));
  say('Getting ready to follow your hands');if(!window.Hands)await loadJS(V('hands.js'));
- const h=new Hands({locateFile:f=>V(f)});h.setOptions({maxNumHands:2,modelComplexity:lite?0:1,minDetectionConfidence:.6,minTrackingConfidence:.5});h.onResults(onHands);
+ const h=new Hands({locateFile:f=>V(f)});h.setOptions({maxNumHands:2,modelComplexity:lite?0:1,minDetectionConfidence:.6,minTrackingConfidence:.5});h.onResults(x=>{if(h===hands)onHands(x)});
  await h.initialize();hands=h;
 }
 async function start(){
@@ -266,7 +266,28 @@ async function start(){
   if(id===call){stop();say(m,9000)}
  }finally{busy=false;$('go').disabled=false}
 }
-async function loop(id){let last=-1;while(live&&id===call){if(cam.currentTime!==last&&cam.readyState>=2&&!document.hidden){last=cam.currentTime;try{await hands.send({image:cam})}catch(e){console.warn(e);stop('Hand tracking stopped. Start the camera to try again.');return}}await new Promise(r=>requestAnimationFrame(r))}}
+/* each frame goes to the tracker as a small still, which is lighter than the raw video.
+   If the tracker throws or hangs, build a new one and carry on with the same camera. */
+let light=false;const small=document.createElement('canvas'),sg=small.getContext('2d');
+const within=(p,ms)=>{let z;return Promise.race([p,new Promise((_,n)=>z=setTimeout(()=>n(Error('no answer')),ms))]).finally(()=>clearTimeout(z))};
+async function loop(id){
+ let last=-1,fails=0,good=0,first=true;const on=()=>live&&id===call;
+ while(on()){
+  if(cam.currentTime!==last&&cam.readyState>=2&&cam.videoWidth&&!document.hidden){last=cam.currentTime;
+   try{
+    if(!hands){await tracker();if(!on())return;first=true;say('Hand tracking is back',1500)}
+    const w=640,h=Math.round(w*cam.videoHeight/cam.videoWidth);if(small.width!==w||small.height!==h){small.width=w;small.height=h}
+    sg.drawImage(cam,0,0,w,h);await within(hands.send({image:small}),first?20000:5000);first=false;if(++good>150)fails=0;
+   }catch(e){
+    if(!on())return;console.warn('Hand tracking restarted:',e);const old=hands;hands=null;good=0;cancelHands();HD=[];
+    try{Promise.resolve(old?.close()).catch(()=>{})}catch{}
+    if(++fails>=2)light=true;ev('tracker stopped','start again');
+    if(fails>5){stop('Hand tracking keeps stopping here ('+String(e?.message||e).slice(0,60)+'). Refresh the page, or try Chrome.');return}
+    say('Restarting hand tracking');await new Promise(z=>setTimeout(z,300*fails));
+   }}
+  await new Promise(z=>requestAnimationFrame(z));
+ }
+}
 function stop(m){call++;live=false;stream?.getTracks().forEach(t=>t.stop());stream=null;cam.srcObject=null;HD=[];cancelHands();stage.classList.remove('live');$('go').hidden=false;$('end').hidden=true;$('log').hidden=true;tips();say(m,6000)}
 
 
