@@ -11,6 +11,7 @@ Pull a string between your hands and hear a piano. The length of the string sets
 - **Retune:** pinch one end, hold, and stretch.
 - **Move:** pinch the middle.
 - **Remove:** pinch the same end twice, quickly.
+- **By voice:** press the microphone and say a note, like "A four" or "C sharp five", and its string pops up. Also: "remove A four", "play A four", "undo", "clear". Works in Chrome and Safari.
 - **Without a camera:** drag to draw strings, then tap or swipe in play mode. Keys 1 to 9 play strings from lowest to highest.
 
 ## Run it locally
@@ -25,7 +26,7 @@ Then open http://localhost:8000.
 
 ## Privacy
 
-Hand tracking runs in the browser. No video is recorded or uploaded.
+Hand tracking runs in the browser. No video is recorded or uploaded. Voice commands are off until you press the microphone, and use the browser's speech service, which may send audio to its maker.
 
 ## Files
 
