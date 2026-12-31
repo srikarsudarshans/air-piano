@@ -23,6 +23,7 @@ p{margin:0}button,select,input{font:inherit;color:inherit;letter-spacing:inherit
 <linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b4d57"/><stop offset=".5" stop-color="#1b1c21"/><stop offset="1" stop-color="#08090b"/></linearGradient>
 <linearGradient id="pw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3cf8d"/><stop offset="1" stop-color="#b7772d"/></linearGradient>
 <symbol id="piano" viewBox="0 0 420 330"><path d="M66 150 118 22C200 0 268 18 300 62c26 36 62 30 74 58l10 34Z" fill="url(#pb)"/><path d="M82 146 126 34c70-18 128-4 160 40 24 34 58 32 70 52l8 22Z" fill="#30323a"/><path d="M140 40c50-10 90 0 116 26" fill="none" stroke="#8d92a3" stroke-width="4" stroke-linecap="round"/><path d="M300 66 330 168" stroke="#777b88" stroke-width="5"/><path d="M40 176c0-20 14-30 34-30h272c30 0 50 14 50 34v24H40Z" fill="url(#pb)"/><path d="M74 160h270c20 0 32 8 34 20H62c0-12 4-20 12-20Z" fill="url(#pw)"/><g stroke="#fff3d6" stroke-width="1.6"><path d="M96 162v16M112 162v16M128 162v16M144 162v16M160 162v16M176 162v16M192 162v16M208 162v16M224 162v16M240 162v16M256 162v16M272 162v16M288 162v16M304 162v16M320 162v16"/></g><path d="M22 196h376v36H22Z" fill="url(#pb)"/><path d="M42 204h336v20H42Z" fill="#fafafc"/><path d="M63 204v20M84 204v20M105 204v20M126 204v20M147 204v20M168 204v20M189 204v20M210 204v20M231 204v20M252 204v20M273 204v20M294 204v20M315 204v20M336 204v20M357 204v20" stroke="#9a9ca4" stroke-width="1.5"/><path d="M63 204v12M84 204v12M126 204v12M147 204v12M168 204v12M210 204v12M231 204v12M273 204v12M294 204v12M315 204v12M357 204v12" stroke="#111" stroke-width="10"/><path d="M50 232h26l-8 82H56ZM344 232h26l-6 82h-12ZM204 232h18l-4 66h-10Z" fill="url(#pb)"/><circle cx="62" cy="316" r="7" fill="#c9a24a"/><circle cx="358" cy="316" r="7" fill="#c9a24a"/><path d="M196 298h34M203 298v12M213 298v12M223 298v12" stroke="#c9a24a" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="pads" viewBox="0 0 310 230"><rect x="10" y="10" width="290" height="210" rx="24" fill="url(#pb)"/><rect x="34" y="28" width="104" height="26" rx="6" fill="#0b3a4a"/><path d="M44 45l8-9 8 6 8-10 8 12 8-7 8 5 8-8 8 8 8-4" fill="none" stroke="#64d2ff" stroke-width="2.5"/><circle cx="224" cy="41" r="11" fill="#8e939f"/><circle cx="258" cy="41" r="11" fill="#8e939f"/><rect x="34" y="70" width="54" height="54" rx="9" fill="#ffd60a"/><rect x="96" y="70" width="54" height="54" rx="9" fill="#40c8e0"/><rect x="158" y="70" width="54" height="54" rx="9" fill="#64d2ff"/><rect x="220" y="70" width="54" height="54" rx="9" fill="#ff9f0a"/><rect x="34" y="132" width="54" height="54" rx="9" fill="#ff453a"/><rect x="96" y="132" width="54" height="54" rx="9" fill="#ff6b9d"/><rect x="158" y="132" width="54" height="54" rx="9" fill="#bf7af0"/><rect x="220" y="132" width="54" height="54" rx="9" fill="#30d158"/></symbol>
 <symbol id="hd" viewBox="0 0 120 150"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 14 26 72 44 138 66 78 62 20M44 138 82 112 100 84 104 60M66 78 84 48 104 54M26 72 46 74 66 78M42 8 46 74" stroke="#ff453a" stroke-width="4"/><path d="M20 14v0M26 72v0M44 138v0M66 78v0M62 20v0M82 112v0M100 84v0M104 57v0M84 48v0M46 74v0M42 8v0M23 43v0M44 41v0M64 49v0" stroke="#30d158" stroke-width="10"/></g></symbol>
 </defs></svg><style>
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);font-size:14px}
@@ -33,7 +34,7 @@ p{margin:0}button,select,input{font:inherit;color:inherit;letter-spacing:inherit
 .top h1{font-size:clamp(38px,6vw,64px)}.top p{font-size:clamp(18px,2.2vw,22px);color:var(--dim);margin:12px auto 24px;max-width:36em}
 </style>
 <nav class="nav"><div class="w"><b>Air Piano</b><a href="#stage">Play</a><a href="#learn">Learn</a><a href="#privacy">Camera and privacy</a></div></nav>
-<header class="top w"><h1>Pull a string. Hear a piano.</h1><p>Pinch with both hands and pull. How long you make the string decides which of the 88 notes it plays.</p></header>
+<header class="top w"><h1>Pull a string. Hear a piano.</h1><p>Pinch with both hands and pull. How long you make the string decides which of the 88 notes it plays. Or switch to drums.</p></header>
 <style>
 .stagew{max-width:1240px;margin:22px auto 0;padding-inline:max(12px,3vw)}
 #stage{position:relative;aspect-ratio:16/10;max-height:calc(100vh - 90px);width:100%;border-radius:clamp(22px,3vw,34px);overflow:hidden;background:#111;color:#fff;box-shadow:0 30px 70px -20px #0007;isolation:isolate;user-select:none;-webkit-user-select:none}
@@ -71,6 +72,8 @@ p{margin:0}button,select,input{font:inherit;color:inherit;letter-spacing:inherit
 #sform{display:flex;gap:8px;margin-top:4px}#sname{flex:1;height:44px;border-radius:12px;border:1px solid #ffffff4d;background:#0006;color:#fff;padding:0 13px;font-size:16px}#sname::placeholder{color:#c7c7cc}#lib #ssave{background:#0071e3}#lib #ssave:hover{background:#0a84ff}
 #snote{font-size:14px;color:#d1d1d6;margin:9px 2px 4px}#slist{list-style:none;margin:0;padding:0}#slist li{display:flex;align-items:center;gap:8px;border-top:1px solid #ffffff24;padding:9px 0}#slist div{flex:1;line-height:1.3}#slist b{display:block;font-weight:600;overflow-wrap:anywhere}#slist small{font-size:13px;color:#c7c7cc}#slist .sure{background:#e0291f}
 @media(max-width:900px){.bar #songs span{display:none}.bar #songs{width:48px;padding:0;justify-content:center}}@media(max-width:760px){#mute,.lg{display:none}.sm{display:inline}}@media(max-width:640px){.bar #songs{width:44px}}@media(max-width:430px){.bar{flex-wrap:wrap;justify-content:center;border-radius:30px}#lib,#msg{bottom:138px}#lib{max-height:calc(100% - 150px)}}
+#stat{display:block}#inst{display:inline-flex;background:#2c2c2eb8;border-radius:99px;padding:3px;margin:0 0 5px -4px;pointer-events:auto}#inst button{border:0;background:none;color:#fff;border-radius:99px;min-height:44px;padding:0 17px;font-weight:600;font-size:17px;text-shadow:none}#inst button[aria-pressed=true]{background:#fff;color:#1d1d1f}
+#padreset{height:44px;border:0;border-radius:12px;background:var(--seg);font-size:16px}@media(max-width:640px){#note{top:74px}}
 #mode{display:flex;flex:none;background:#ffffff24;border-radius:99px}#mode button{background:none;width:auto;border-radius:99px;padding:0 16px 0 12px;display:flex;align-items:center;gap:7px;font-weight:600;font-size:16px}@media(max-width:640px){#mode button{padding:0 10px;font-size:15px}#mode svg{display:none}}#mode button[aria-pressed=true]{background:#fff}
 #log{position:absolute;right:clamp(12px,2vw,22px);bottom:clamp(88px,10vw,104px);width:min(300px,30%);background:#000000b8;border:1px solid #ffffff38;border-radius:14px;padding:10px 12px;font:13px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:0;pointer-events:none}
 #log header{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ffffff30;padding-bottom:5px;margin-bottom:5px}#log ol{margin:0;padding:0;list-style:none}#log li{display:flex;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden}#log li span:last-child{color:#7ee2a0}#log li:not(:last-child){opacity:.6}
@@ -83,10 +86,10 @@ p{margin:0}button,select,input{font:inherit;color:inherit;letter-spacing:inherit
 @media(max-width:640px){.lg{display:none}.sm{display:inline}#mute,#big:not([aria-pressed=true]){display:none}.set label:first-child{grid-column:auto}.bar{gap:7px}.bar button{width:44px;height:44px}.bar #go{padding:0 14px 0 11px}}
 </style>
 <main><div class="stagew"><section id="stage" aria-label="Video call with your piano">
-<div id="wall"><svg aria-hidden="true"><use href="#piano"/></svg></div><video id="cam" playsinline muted></video><div class="shade"></div>
+<div id="wall"><svg aria-hidden="true"><use id="wu" href="#piano"/></svg></div><video id="cam" playsinline muted></video><div class="shade"></div>
 <canvas id="cv" aria-label="String drawing and playing area"></canvas>
-<div class="who"><b>Piano</b><span id="stat">Touch to play</span></div><div id="note" aria-hidden="true"></div>
-<div class="pip" id="pip"><svg aria-hidden="true"><use href="#piano"/></svg></div>
+<div class="who"><div id="inst" role="group" aria-label="Instrument"><button id="iPiano">Piano</button><button id="iDrums">Drums</button></div><span id="stat">Touch to play</span></div><div id="note" aria-hidden="true"></div>
+<div class="pip" id="pip"><svg aria-hidden="true"><use id="pu" href="#piano"/></svg></div>
 <div id="log" aria-hidden="true" hidden><header><b>Live tracking</b><span id="fps"></span></header><div id="sum"></div><ol id="ev"></ol></div>
 <div id="msg" role="status" hidden></div>
 <div id="lib" role="dialog" aria-label="Saved songs" hidden><header><b>Songs</b><button id="libx" aria-label="Close songs"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
@@ -104,7 +107,7 @@ p{margin:0}button,select,input{font:inherit;color:inherit;letter-spacing:inherit
 </div></section></div>
 <div class="kw" id="kw"><div id="keys" role="img" aria-label="Piano keyboard. Dots mark notes you have a string for."></div></div>
 <p class="tip" id="tip"></p>
-<div class="set"><label>Range<select id="range"><option value="21,108">All 88 keys</option><option value="36,96">Five octaves</option><option value="48,84">Three octaves, easiest</option></select></label><label>Notes<select id="scale"><option value="">Every note</option><option value="0,2,4,5,7,9,11">C major</option><option value="9,11,0,2,4,5,7">A minor</option><option value="7,9,11,0,2,4,6">G major</option><option value="0,2,4,7,9">Pentatonic</option></select></label><label>Play with<select id="tips"><option value="one">Index fingers</option><option value="all">All fingers</option></select></label><label>Pedal<select id="pedal"><option value="1">Down, notes ring</option><option value="0">Up, notes stop</option></select></label><label>Sensitivity<input id="sens" type="range" min="50" max="180" value="100"></label><label>Volume<input id="vol" type="range" min="0" max="100" value="85"></label></div>
+<div class="set"><label class="dr">Kit<select id="kit"><option value="0">Studio</option><option value="1">808</option><option value="2">Electronic</option></select></label><label class="dr">Pad layout<button id="padreset" type="button">Reset pads</button></label><label class="pi">Range<select id="range"><option value="21,108">All 88 keys</option><option value="36,96">Five octaves</option><option value="48,84">Three octaves, easiest</option></select></label><label class="pi">Notes<select id="scale"><option value="">Every note</option><option value="0,2,4,5,7,9,11">C major</option><option value="9,11,0,2,4,5,7">A minor</option><option value="7,9,11,0,2,4,6">G major</option><option value="0,2,4,7,9">Pentatonic</option></select></label><label>Play with<select id="tips"><option value="one">Index fingers</option><option value="all">All fingers</option></select></label><label class="pi">Pedal<select id="pedal"><option value="1">Down, notes ring</option><option value="0">Up, notes stop</option></select></label><label>Sensitivity<input id="sens" type="range" min="50" max="180" value="100"></label><label>Volume<input id="vol" type="range" min="0" max="100" value="85"></label></div>
 <style>
 #learn{background:var(--soft);padding-block:clamp(52px,7vw,96px)}
 #learn h2,#privacy h2{font-size:clamp(32px,4.6vw,48px);max-width:18em}
@@ -119,7 +122,7 @@ footer{background:var(--soft);color:var(--dim);font-size:14px;padding-block:22px
 <article><svg viewBox="0 0 360 210" aria-hidden="true"><use href="#hd" x="6" y="36" width="104" height="130"/><use href="#hd" transform="translate(354 36) scale(-1 1)" width="104" height="130"/><path d="M96 86H264" stroke="#8fd0ff" stroke-width="12" opacity=".3" stroke-linecap="round"/><path d="M96 86H264" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="180" y="68" fill="#fff" font-size="20" font-weight="600" text-anchor="middle">G♯4</text></svg><div><h3>Pull</h3><p>In Edit, touch thumb to index finger on both hands and pull apart. The note shows as you stretch. Open your fingers to leave the string there.</p></div></article>
 <article><svg viewBox="0 0 360 210" aria-hidden="true" font-size="17" font-weight="600" fill="#fff"><g stroke="#8fd0ff" stroke-width="12" opacity=".3" stroke-linecap="round"><path d="M40 52h60M40 104h140M40 156h230"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M40 52h60M40 104h140M40 156h230"/></g><text x="116" y="58">High</text><text x="196" y="110">Middle</text><text x="286" y="162">Low</text></svg><div><h3>Play</h3><p>Press Play to lock your strings. Move an index finger down through a string. Faster is louder, and lifting back up makes no sound. Short strings play high and long ones play low, as in a real piano.</p></div></article>
 <article><svg viewBox="0 0 360 210" aria-hidden="true"><path d="M50 118H186" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M186 118H232" stroke="#8fd0ff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/><circle cx="50" cy="118" r="6" fill="#fff"/><use href="#hd" transform="translate(336 68) scale(-1 1)" width="104" height="130"/><text x="118" y="98" fill="#fff" font-size="20" font-weight="600" text-anchor="middle">C5 → A4</text></svg><div><h3>Change</h3><p>Pinch one end with one hand to stretch it to a new note. Pinch the middle to move it. Pinch an end twice, quickly, to make the string disappear.</p></div></article>
-</div><div class="more"><div><h3>By touch or mouse</h3><p>In Edit, drag on empty space to make a string, and drag its ends or middle to change it. Double-tap an end to remove it. In Play, tap or swipe across strings.</p></div><div><h3>By voice</h3><p>Press the microphone and say a note, such as “A four” or “C sharp five”, and its string pops up. Say several in a row, or say “remove A four”, “play A four”, “undo” or “clear”. Say “A four and F three lock” to make F3 sound whenever you play A4, and “unlock A four” to stop. Each note can have its own lock. Say “edit” or “play” to switch modes, “save as” with a name, or “open” with a name. If a letter is misheard, try “alpha four” or “bravo four”.</p></div><div><h3>By keyboard</h3><p>Keys 1 to 9 play your strings from lowest to highest. Command or Control Z undoes.</p></div><div><h3>Save your songs</h3><p>Press Songs, type a name and save. It keeps every string in its place, with the range, notes and pedal. Open it again any time, in Edit or Play. Songs stay in this browser on this device.</p></div><div><h3>Notes hard to hit?</h3><p>Choose a smaller range or a scale. Fewer notes share the same space, so each one is easier to find.</p></div></div></div></section>
+</div><div class="more"><div><h3>Drum pads</h3><p>Press Drums for eight pads. Flick an index finger down on a pad to hit it. In Edit, pinch or drag a pad to move it. Keys 1 to 8 work too, and you can say “drums” or “piano” to switch.</p></div><div><h3>By touch or mouse</h3><p>In Edit, drag on empty space to make a string, and drag its ends or middle to change it. Double-tap an end to remove it. In Play, tap or swipe across strings.</p></div><div><h3>By voice</h3><p>Press the microphone and say a note, such as “A four” or “C sharp five”, and its string pops up. Say several in a row, or say “remove A four”, “play A four”, “undo” or “clear”. Say “A four and F three lock” to make F3 sound whenever you play A4, and “unlock A four” to stop. Each note can have its own lock. Say “edit” or “play” to switch modes, “save as” with a name, or “open” with a name. If a letter is misheard, try “alpha four” or “bravo four”.</p></div><div><h3>By keyboard</h3><p>Keys 1 to 9 play your strings from lowest to highest. Command or Control Z undoes.</p></div><div><h3>Save your songs</h3><p>Press Songs, type a name and save. It keeps every string in its place, with the range, notes and pedal. Open it again any time, in Edit or Play. Songs stay in this browser on this device.</p></div><div><h3>Notes hard to hit?</h3><p>Choose a smaller range or a scale. Fewer notes share the same space, so each one is easier to find.</p></div></div></div></section>
 <section id="privacy"><div class="w"><h2>Your video stays on your screen.</h2><div class="three"><div><h3>Your video is never uploaded</h3><p>Hand tracking runs in your browser. No video is recorded, saved or sent. Voice is off until you press the microphone. It uses your browser’s speech service, which may send audio to its maker, such as Google or Apple.</p></div><div><h3>Best on a computer</h3><p>It also runs in phone browsers, but a laptop gives your hands more room. Sit an arm’s length or more from the camera, with light on your hands. The first camera start loads about 16 MB.</p></div><div><h3>No camera? Still plays</h3><p>Touch, mouse and keyboard work everywhere. Drag to draw strings, then tap or swipe to play them.</p></div></div></div></section></main>
 <footer><div class="w">Hand tracking by MediaPipe Hands. Piano sound: Salamander Grand Piano V3 by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened and converted to MP3.</div></footer>
 
@@ -158,6 +161,59 @@ function piano(m,v,soft){
  if(vo.length>28)vo.shift().e.gain.setTargetAtTime(0,t,.05);
 }
 
+/* ---------- drum pads ---------- */
+let inst=store.inst==='drums'?'drums':'piano';
+const PADS=[['Crash','#ffd60a'],['Open hat','#40c8e0'],['Hi-hat','#64d2ff'],['Clap','#ff9f0a'],['Kick','#ff453a'],['Snare','#ff6b9d'],['High tom','#bf7af0'],['Low tom','#30d158']].map(([n,c],i)=>({n,c,i,x:0,y:0,hit:0,v:0,last:0}));
+const tall=()=>W<H,padKey=()=>tall()?'p':'l';
+const home=i=>tall()?[.27+.46*(i%2),.27+.155*(i>>1)]:[.145+.2366*(i%4),.335+.245*(i>>2)];
+function placePads(){const o=store.pads?.[padKey()];PADS.forEach((p,i)=>{[p.x,p.y]=Array.isArray(o?.[i])&&o[i].every(Number.isFinite)?o[i]:home(i)})}
+const padW=()=>tall()?W*.43:W*.222,padH=()=>tall()?H*.14:H*.225;
+function padAt(x,y,slack){let b=null,bd=slack;for(const p of PADS){const d=Math.max(Math.abs(x-p.x*W)/(padW()/2),Math.abs(y-p.y*H)/(padH()/2));if(d<=bd){bd=d;b=p}}return b}
+let noise=null,openHat=null;
+function drum(k,v){
+ if(!ac)return;const t=ac.currentTime,kit=+$('kit').value||0,el=kit===2,o8=kit===1;
+ if(!noise){noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const bus=ac.createGain(),send=ac.createGain();bus.gain.value=(.25+v*.85)*(k==='Clap'?.6:k==='Kick'?.32:.38);send.gain.value=k==='Kick'?.1:.7;bus.connect(out);bus.connect(send);send.connect(wet);
+ const env=(a,d,at=t)=>{const n=ac.createGain();n.gain.setValueAtTime(a,at);n.gain.exponentialRampToValueAtTime(.0004,at+d);n.connect(bus);return n};
+ const flt=(type,f,q,to)=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=q;n.connect(to);return n};
+ const tone=(a,b,sw,g,d,type='sine')=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+sw);o.connect(env(g,d));o.start(t);o.stop(t+d)};
+ const nz=(type,f,q,g,d,at=t)=>{const s=ac.createBufferSource();s.buffer=noise;s.connect(flt(type,f,q,env(g,d,at)));s.start(at,Math.random());s.stop(at+d)};
+ const metal=(f,g,d)=>{const h=flt('highpass',6200,.7,env(g,d));[2,3,4.16,5.43,6.79,8.21].forEach(r=>{const o=ac.createOscillator();o.type='square';o.frequency.value=f*r;o.connect(h);o.start(t);o.stop(t+d)})};
+ if(k==='Hi-hat'&&openHat){openHat.gain.setTargetAtTime(0,t,.012);openHat=null}
+ if(k==='Kick'){tone(el?190:o8?120:140,el?46:o8?41:50,el?.14:.07,1.15,o8?1.1:el?.5:.34);nz('lowpass',2600,.5,o8?.2:.4,.02)}
+ else if(k==='Snare'){tone(el?240:205,el?170:180,.05,.5,o8?.17:.13,'triangle');nz('highpass',el?1700:1300,.5,.58,o8?.15:.21)}
+ else if(k==='Clap'){[0,.011,.023].forEach(d=>nz('bandpass',el?1900:1350,1.3,.8,.025,t+d));nz('bandpass',el?1900:1350,1.1,.75,o8?.24:.17,t+.034)}
+ else if(k==='High tom')tone(el?420:o8?210:215,el?140:o8?125:142,el?.25:.09,.85,o8?.55:.4);
+ else if(k==='Low tom')tone(el?260:o8?125:130,el?66:o8?72:80,el?.3:.1,1,o8?.8:.58);
+ else if(k==='Hi-hat'){metal(42,.13,.07);nz('highpass',8200,.7,.32,.08)}
+ else if(k==='Open hat'){metal(42,.13,.42);nz('highpass',7800,.7,.3,.45);openHat=bus}
+ else{nz('highpass',4400,.4,.5,1.7);metal(47,.13,1.3)}
+ setTimeout(()=>{bus.disconnect();send.disconnect()},2300);
+}
+function hitPad(p,v){const t=now();if(t-p.last<.05)return;p.last=t;audio();p.hit=1;p.v=v;drum(p.n,v);show(p.n,1);if(!calm)for(let i=0;i<8;i++)parts.push({x:p.x*W+(Math.random()-.5)*padW()*.6,y:p.y*H,vx:(Math.random()-.5)*220,vy:-Math.random()*200,l:1,c:p.c});if(live)ev('pad '+p.n,'hit')}
+/* a downward flick sounds where it lands; the finger has to slow or lift before it can hit again */
+function flick(f,x,y,dt){
+ const S1=$('sens').value/100,thr=.8/S1;f.vy=.35*(f.vy||0)+.65*(y-f.y)/H/dt;
+ if(f.done){if(f.vy<thr*.4)f.done=0;return}
+ if(f.vy>thr)f.pk=Math.max(f.pk||0,f.vy);
+ if(f.pk&&f.vy<f.pk*.62){const v=clamp((f.pk-thr*.5)/3.4,.18,1);f.pk=0;f.done=f.vy>=thr*.4?1:0;const p=padAt(x,y,1.12);if(p)hitPad(p,v)}
+}
+const hex=(c,a)=>c+Math.round(a*255).toString(16).padStart(2,'0');
+function drawPads(dt,held){
+ const w=padW(),h=padH(),r0=Math.min(24,h*.18);
+ for(const p of PADS){p.hit=Math.max(0,p.hit-dt*4.5);const x=p.x*W,y=p.y*H,k=1-(calm?0:p.hit*.05)+(held.has(p)?.05:0),ww=w*k,hh=h*k;
+  const box=(gx,gy)=>{g.beginPath();g.roundRect(x-ww/2+gx,y-hh/2+gy,ww-gx*2,hh-gy*2,r0)};
+  box(0,0);g.fillStyle='#0b0b0ed0';g.fill();box(0,0);g.fillStyle=hex(p.c,(live?.34:.5)+.5*p.hit);g.fill();g.lineWidth=3;g.strokeStyle=hex(p.c,1);g.stroke();
+  if(p.hit>.02){box(-7*(1-p.hit)-3,-7*(1-p.hit)-3);g.lineWidth=5;g.strokeStyle='rgba(255,255,255,'+p.hit*.9+')';g.stroke()}
+  tag(p.n,x,y,clamp(w*.1,16,26));g.font='600 14px '+FN;g.textAlign='left';g.fillStyle='#fff';g.fillText(p.i+1,x-ww/2+13,y-hh/2+18)}
+}
+function setInst(k,quiet){
+ cancelHands();T.clear();tap=null;HD.forEach(p=>{p.used=0;p.pin=0;p.n=0;p.tip.forEach(f=>{f.sd={};f.pk=0})});
+ inst=store.inst=k;save();const d=k==='drums';$('iPiano').setAttribute('aria-pressed',!d);$('iDrums').setAttribute('aria-pressed',d);
+ $('wu').setAttribute('href',d?'#pads':'#piano');$('pu').setAttribute('href',d?'#pads':'#piano');$('kw').hidden=d;document.querySelectorAll('.pi').forEach(e=>e.hidden=d);document.querySelectorAll('.dr').forEach(e=>e.hidden=!d);
+ show('');setMode(mode,1);if(!quiet)say(d?'Drums: flick a finger down on a pad':'Piano: play your strings',2200);
+}
+
 /* ---------- strings: centre, angle and note; the note fixes the length ---------- */
 const U=()=>Math.min(W,H*1.7),L0=()=>.07*U(),L1=()=>.82*U();
 const setNotes=()=>{const[a,b]=$('range').value.split(',').map(Number),sc=$('scale').value?$('scale').value.split(',').map(Number):null;notes=[];for(let m=b;m>=a;m--)if(!sc||sc.includes(m%12))notes.push(m)};
@@ -179,6 +235,7 @@ const col=m=>`hsl(${190+(108-m)*1.3} 100% 74%)`;
 
 /* grabbing: an end retunes, the middle moves, two pinches (or an empty drag) make a new string */
 function grab(x,y,r){
+ if(inst==='drums'){const p=padAt(x,y,1);return p?{k:'pad',s:p,ox:p.x*W-x,oy:p.y*H-y,x,y}:null}
  let b=null,bd=r;for(const s of S){const e=ends(s);for(const k of[0,1]){const d=H2(x-e[k*2],y-e[k*2+1]);if(d<bd){bd=d;b={k:'end',s,e:k,ax:e[2-k*2],ay:e[3-k*2],x,y,x0:x,y0:y,dx:e[k*2]-x,dy:e[k*2+1]-y,at:now()}}}}
  if(b)return b;bd=r*.75;for(const s of S){const p=near(s,x,y);if(p.u>.2&&p.u<.8&&Math.abs(p.d)<bd){bd=Math.abs(p.d);b={k:'move',s,ox:s.x*W-x,oy:s.y*H-y,x,y}}}
  return b;
@@ -190,10 +247,11 @@ function preview(d,m){if(m===d.m)return;d.m=m;show(nm(m));const t=now();if(t-las
 let tap=null;
 function twice(d,gapMax){return tap&&tap.s===d.s&&tap.e===d.e&&now()-tap.t<gapMax}
 function remove(s){past.push(pack());S=S.filter(q=>q!==s);tap=null;keep();show('');ev('end pinched twice','remove '+nm(s.m));say(nm(s.m)+' removed. Undo brings it back.',1800)}
-function drag(d,x,y){if(d.k==='end'){if(!d.go&&H2(x-d.x0,y-d.y0)<(d.thr||0))return;d.go=1;x+=d.dx;y+=d.dy}d.x=x;d.y=y;if(d.k==='move'){d.s.x=(x+d.ox)/W;d.s.y=(y+d.oy)/H;return}
+function drag(d,x,y){if(d.k==='end'){if(!d.go&&H2(x-d.x0,y-d.y0)<(d.thr||0))return;d.go=1;x+=d.dx;y+=d.dy}d.x=x;d.y=y;if(d.k==='pad'){d.s.x=clamp((x+d.ox)/W,.05,.95);d.s.y=clamp((y+d.oy)/H,.1,.9);return}if(d.k==='move'){d.s.x=(x+d.ox)/W;d.s.y=(y+d.oy)/H;return}
  const L=H2(x-d.ax,y-d.ay);d.L=L;if(L>L0()*.55)preview(d,noteFor(L))}
 const bin=()=>({x:W<640?44:62,y:H-(W<640?118:128),r:W<640?30:40}),inBin=d=>{const b=bin();return H2(d.x-b.x,d.y-b.y)<b.r*1.35};
 function drop(d){
+ if(d.k==='pad'){store.pads={...(store.pads||{}),[padKey()]:PADS.map(p=>[p.x,p.y])};save();return}
  if(d.k==='end'&&!d.go){if(now()-d.at<.6)tap={s:d.s,e:d.e,t:now()};return}
  if(d.was)past.push(d.was);
  if(d.s){d.s.v=0;d.s.to=null}
@@ -228,9 +286,11 @@ function voiceAdd(m){
  const s=mk({x:.5,y:.46,a:0,m,v:1});s.pop=now();S.push(s);tidy();s.y=s.to;s.quiet=now()+.4;strike(s,.6,s.x*W,s.y*H);
 }
 function heard(alts){
+ for(const a of alts){const q=String(a).trim().toLowerCase().replace(/[.?!]/g,'').match(/^(?:switch to |go to |change to |open |play )?(?:the )?(?:pad )?(drums?|drum pads?|piano)$/);if(q)return setInst(q[1]==='piano'?'piano':'drums')}
  if(voiceSong(String(alts[0]||'')))return;
  let best=null;for(const a of alts){const p=parse(a),ok=['clear','undo','edit','play','lock','unlock'].includes(p.do)||p.n.length;if(!ok||p.bad>1)continue;p.score=p.bad*2-p.n.filter(x=>x.sure).length;p.text=a;if(!best||p.score<best.score)best=p}
  if(!best){say('Heard “'+String(alts[0]||'').trim().slice(0,40)+'”. Try a note, like “A four” or “C sharp five”.',3000);return}
+ if(inst==='drums'&&!['edit','play'].includes(best.do)||inst==='drums'&&best.n.length)return say('That works on the piano. Say “piano” to switch.',2600);
  const names=best.n.map(x=>nm(x.m)).join(', ');
  if(best.do==='edit')setMode('draw');
  else if(best.do==='play'&&!best.n.length)setMode('play');
@@ -268,21 +328,21 @@ $('mic').onclick=()=>{if(!SR)return say('Voice needs Chrome or Safari.',4000);if
 const songs=()=>Array.isArray(store.songs)?store.songs:(store.songs=[]),same=(a,b)=>a.toLowerCase()===b.toLowerCase();
 function saveSong(name){
  name=name.trim().replace(/\s+/g,' ').slice(0,40);if(!name){$('snote').textContent='Type a name first.';$('sname').focus();return}
- if(!S.length){$('snote').textContent='There are no strings to save yet.';say('There are no strings to save yet.',2200);return}
+ if(inst==='piano'&&!S.length){$('snote').textContent='There are no strings to save yet.';say('There are no strings to save yet.',2200);return}
  S.forEach(s=>{if(s.to!=null){s.y=s.to;s.to=null}});
- const L=songs(),o=L.find(x=>same(x.name,name)),d={name:o?o.name:name,s:pack(),links:{...links()},...cfg(),pedal:$('pedal').value,at:Date.now()};
+ const L=songs(),o=L.find(x=>same(x.name,name)),d={name:o?o.name:name,s:pack(),links:{...links()},...cfg(),pedal:$('pedal').value,inst,kit:$('kit').value,pads:store.pads||{},at:Date.now()};
  if(o)Object.assign(o,d);else L.unshift(d);store.song=d.name;
  let ok=true;try{localStorage.setItem('airPiano',JSON.stringify(store))}catch{ok=false}
  const m=ok?(o?'Updated “':'Saved “')+d.name+'”':'This browser is blocking storage, so “'+d.name+'” will be lost when you close the page.';say(m,2500);listSongs(m);
 }
 function openSong(o){
  cancelHands();T.clear();tap=null;snap();useCfg({range:o.range||'21,108',scale:o.scale||''});if(o.pedal!=null)$('pedal').value=store.pedal=o.pedal;
- store.links={...(o.links||{})};S=o.s.filter(s=>[s.x,s.y,s.a,s.m].every(Number.isFinite)).map(mk);HD.forEach(p=>p.tip.forEach(f=>f.sd={}));store.song=o.name;keep();show('');lib(false);say('Opened “'+o.name+'”',2200);
+ store.links={...(o.links||{})};S=o.s.filter(s=>[s.x,s.y,s.a,s.m].every(Number.isFinite)).map(mk);HD.forEach(p=>p.tip.forEach(f=>f.sd={}));store.song=o.name;if(o.kit!=null)$('kit').value=store.kit=o.kit;if(o.pads)store.pads=o.pads;placePads();keep();setInst(o.inst==='drums'?'drums':'piano',1);lib(false);say('Opened “'+o.name+'”',2200);
 }
 function listSongs(note){
  const L=songs();$('snote').textContent=note||(L.length?'Saving with the same name updates that song.':'Your strings and their positions are saved under this name, in this browser.');
  $('slist').replaceChildren(...L.map(o=>{const li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('small'),op=document.createElement('button'),x=document.createElement('button');
-  b.textContent=o.name;t.textContent=o.s.length+(o.s.length===1?' string':' strings');d.append(b,t);op.textContent='Open';op.onclick=()=>openSong(o);x.textContent='Delete';x.setAttribute('aria-label','Delete '+o.name);
+  b.textContent=o.name;t.textContent=o.inst==='drums'?'Drum pads':o.s.length+(o.s.length===1?' string':' strings');d.append(b,t);op.textContent='Open';op.onclick=()=>openSong(o);x.textContent='Delete';x.setAttribute('aria-label','Delete '+o.name);
   x.onclick=()=>{if(x.className!=='sure'){x.className='sure';x.textContent='Sure?';setTimeout(()=>{x.className='';x.textContent='Delete'},3000);return}store.songs=L.filter(q=>q!==o);save();listSongs('Deleted “'+o.name+'”')};li.append(d,op,x);return li}));
 }
 function lib(on){$('lib').hidden=!on;$('songs').setAttribute('aria-expanded',on);if(on){say('');$('sname').value=store.song||'';listSongs();if(matchMedia('(pointer:fine)').matches)$('sname').select()}}
@@ -302,9 +362,10 @@ $('keys').addEventListener('click',e=>{const m=+e.target.dataset?.m;if(m){audio(
 /* ---------- touch and mouse ---------- */
 const T=new Map(),rel=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 cv.addEventListener('pointerdown',e=>{audio();try{cv.setPointerCapture(e.pointerId)}catch{}const[x,y]=rel(e),p={x,y,x0:x,y0:y,sd:{},ts:e.timeStamp/1000};T.set(e.pointerId,p);
+ if(inst==='drums'){const q=padAt(x,y,1);if(!q)return;if(mode==='draw')p.d=grab(x,y);else hitPad(q,.75);return}
  if(mode==='draw'){p.d=grab(x,y,e.pointerType==='mouse'?18:30)||{k:'new',ax:x,ay:y,x,y};p.d.was=pack()}else{let b=null,bd=24;for(const s of S){const q=near(s,x,y);if(q.u>-.02&&q.u<1.02&&Math.abs(q.d)<bd){bd=Math.abs(q.d);b=s}}if(b)strike(b,.7,x,y);cross(p,x,y,0)}});
-cv.addEventListener('pointermove',e=>{const p=T.get(e.pointerId);if(!p)return;for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const[x,y]=rel(q),t=q.timeStamp/1000,dt=Math.max(.004,t-p.ts);p.ts=t;if(p.d){if(p.go||(p.go=H2(x-p.x0,y-p.y0)>7))drag(p.d,x,y)}else cross(p,x,y,1.5,H2(x-p.x,y-p.y)/H/dt);p.x=x;p.y=y}});
-for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{const p=T.get(e.pointerId);T.delete(e.pointerId);if(!p?.d)return;if(p.go)drop(p.d);else if(p.d.s){if(p.d.k==='end'){if(twice(p.d,.5))return remove(p.d.s);drop(p.d)}strike(p.d.s,.7,p.x,p.y)}});
+cv.addEventListener('pointermove',e=>{const p=T.get(e.pointerId);if(!p)return;for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const[x,y]=rel(q),t=q.timeStamp/1000,dt=Math.max(.004,t-p.ts);p.ts=t;if(p.d){if(p.go||(p.go=H2(x-p.x0,y-p.y0)>7))drag(p.d,x,y)}else if(inst==='piano')cross(p,x,y,1.5,H2(x-p.x,y-p.y)/H/dt);p.x=x;p.y=y}});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{const p=T.get(e.pointerId);T.delete(e.pointerId);if(!p?.d)return;if(p.go)drop(p.d);else if(p.d.k==='pad')hitPad(p.d.s,.75);else if(p.d.s){if(p.d.k==='end'){if(twice(p.d,.5))return remove(p.d.s);drop(p.d)}strike(p.d.s,.7,p.x,p.y)}});
 /* a fingertip p moved to x,y: strike every string it went through */
 function cross(p,x,y,m,sp,downOnly){
  const up=downOnly&&y<=p.y;
@@ -318,7 +379,8 @@ addEventListener('keydown',e=>{
  if(e.key==='Escape'&&stage.classList.contains('big'))return big(false);
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();return undo()}
  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||e.target.closest('select,input'))return;
- const n=+e.key;if(n>=1&&n<=9){const s=[...S].sort((a,b)=>a.m-b.m)[n-1];if(s)strike(s,.7,s.x*W,s.y*H)}
+ const n=+e.key;if(inst==='drums'){if(n>=1&&n<=8)hitPad(PADS[n-1],.8);return}
+ if(n>=1&&n<=9){const s=[...S].sort((a,b)=>a.m-b.m)[n-1];if(s)strike(s,.7,s.x*W,s.y*H)}
 });
 
 /* ---------- hands ---------- */
@@ -339,13 +401,13 @@ function onHands(res){
   const ed=mode==='draw';if(!ed){p.pin=0;p.n=0}else if(p.pin){if(gap<.3||!p.tight)p.tight=[p.x,p.y];if(gap>.42){p.pin=0;letGo(p);p.used=0;p.rest=t+.25;ev('fingers open','let go')}}
   else if(gap<.24){if(++p.n>=2||gap<.17){p.pin=1;p.used=0;p.tight=[mx,my];p.x=mx;p.y=my;p.at=t;ev('fingers touch, gap '+gap.toFixed(2),'pinch')}}else p.n=0;
   p.tip.forEach((f,i)=>{const[X,Y]=L[4+i*4],v=H2(X-f.x,Y-f.y)/H/dt,k=clamp(.4+v*.6,.4,1),nx=f.x+k*(X-f.x),ny=f.y+k*(Y-f.y);
-   if(p.pin||ed&&(gap<.42&&i<2||t<p.rest)||($('tips').value==='one'&&i!==1))f.sd={};else cross(f,nx,ny,H*.007,v,true);f.x=nx;f.y=ny});
+   if(p.pin||ed&&(gap<.42&&i<2||t<p.rest)||($('tips').value==='one'&&i!==1))f.sd={};else if(inst==='drums')flick(f,nx,ny,dt);else cross(f,nx,ny,H*.007,v,true);f.x=nx;f.y=ny});
   next.push(p)});
  old.forEach(p=>{if(t-p.t<Math.max(.18,gapR*2))next.push(p);else{letGo(p);ev('hand left the picture','let it go')}});
  HD=next;
  const pins=HD.filter(p=>p.pin&&!p.d&&!p.used);
- if(!pair)for(const p of pins)if(!p.tried||p.tried!==p.at){p.tried=p.at;let d=grab(p.x,p.y,H*.05);if(tap&&t-tap.t<1&&S.includes(tap.s)){const e=ends(tap.s);if(H2(p.x-e[tap.e*2],p.y-e[tap.e*2+1])<H*.09){p.used=1;remove(tap.s);continue}}if(d)d.thr=H*.03;if(d&&!HD.some(h=>h!==p&&h.d?.s===d.s)){d.was=pack();p.d=d;audio();ev('string '+nm(d.s.m),d.k==='end'?'stretch':'move')}}
- const free=pins.filter(p=>!p.d);if(!pair&&free.length===2){free.sort((a,b)=>a.x-b.x);pair={k:'new',h:free};audio();ev('both hands pinch','pull a string')}
+ if(!pair)for(const p of pins)if(!p.tried||p.tried!==p.at){p.tried=p.at;let d=grab(p.x,p.y,H*.05);if(inst==='piano'&&tap&&t-tap.t<1&&S.includes(tap.s)){const e=ends(tap.s);if(H2(p.x-e[tap.e*2],p.y-e[tap.e*2+1])<H*.09){p.used=1;remove(tap.s);continue}}if(d)d.thr=H*.03;if(d&&!HD.some(h=>h!==p&&h.d?.s===d.s)){d.was=pack();p.d=d;audio();ev(d.k==='pad'?'pad '+d.s.n:'string '+nm(d.s.m),d.k==='end'?'stretch':'move')}}
+ const free=pins.filter(p=>!p.d);if(inst==='piano'&&!pair&&free.length===2){free.sort((a,b)=>a.x-b.x);pair={k:'new',h:free};audio();ev('both hands pinch','pull a string')}
  if(pair){const[a,b]=pair.h;pair.ax=a.x;pair.ay=a.y;drag(pair,b.x,b.y)}
  for(const p of HD)if(p.d)drag(p.d,p.x,p.y);
 }
@@ -403,7 +465,7 @@ function stop(m){call++;live=false;stream?.getTracks().forEach(t=>t.stop());stre
 /* ---------- drawing ---------- */
 let t0=0,lastF=now(),lastLog=0;
 const FN='-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif';
-function lay(){const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+function lay(){const r=stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);placePads()}
 function tag(s,x,y,px){g.font=`600 ${px}px ${FN}`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#000a';g.strokeText(s,x,y);g.fillStyle='#fff';g.fillText(s,x,y)}
 function wire(a,b,c,d,m,s,t,hot){
  const l=H2(c-a,d-b)||1,nx=-(d-b)/l,ny=(c-a)/l,age=s?t-s.t:9,amp=calm||!s?0:s.amp*Math.exp(-age*4),gl=hot?1:s?Math.min(1,s.amp*Math.exp(-age*2.2)/9):0,C=col(m),w=2.2+(m<60?(60-m)*.045:0);
@@ -416,18 +478,19 @@ function frame(){
  const t=now(),dt=Math.min(.05,t-lastF);lastF=t;g.clearRect(0,0,W,H);
  if(live&&t-lastRes>stale()*2&&HD.length){cancelHands();HD=[]}
  const ds=[...HD.map(p=>p.d),...[...T.values()].map(p=>p.go?p.d:null)].filter(Boolean),hid=new Set(ds.filter(d=>d.k==='end'&&d.go).map(d=>d.s));
- for(const s of S)if(!hid.has(s))wire(...ends(s),s.m,s,t,ds.some(d=>d.s===s));
+ if(inst==='drums')drawPads(dt,new Set(ds.map(d=>d.s)));
+ else for(const s of S)if(!hid.has(s))wire(...ends(s),s.m,s,t,ds.some(d=>d.s===s));
  if(pair)ds.push(pair);
  if(tap&&t-tap.t<1&&S.includes(tap.s)){const e=ends(tap.s);g.beginPath();g.arc(e[tap.e*2],e[tap.e*2+1],15,0,7);g.lineWidth=3;g.strokeStyle='#ff453a';g.stroke()}
- if(!S.length&&!ds.length&&$('msg').hidden)tag(mode==='play'?'Press Edit to add strings':live?'Pinch both hands and pull':'Drag to draw your first string',W/2,H*.46,W<560?18:24);
- for(const d of ds)if(d.k!=='move'&&d.m)wire(d.ax,d.ay,d.x,d.y,d.m,null,t,1);
+ if(inst==='piano'&&!S.length&&!ds.length&&$('msg').hidden)tag(mode==='play'?'Press Edit to add strings':live?'Pinch both hands and pull':'Drag to draw your first string',W/2,H*.46,W<560?18:24);
+ for(const d of ds)if(d.k!=='move'&&d.k!=='pad'&&d.m)wire(d.ax,d.ay,d.x,d.y,d.m,null,t,1);
  if(ds.some(d=>d.k==='move')){const b=bin(),on=ds.some(d=>d.k==='move'&&inBin(d));g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fillStyle=on?'#ff453a':'#1c1c1ed0';g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke();g.save();g.translate(b.x-12,b.y-12);g.lineWidth=1.9;g.stroke(new Path2D('M4.5 7h15M9.5 7V4.500h5V7M6.5 7l1 12.500h9l1-12.500M10.5 11v5M13.5 11v5'));g.restore()}
  for(const p of HD){g.lineCap='round';g.lineJoin='round';g.strokeStyle='#ff453a';g.lineWidth=2.4;for(const c of LINKS){g.beginPath();c.forEach((k,i)=>g[i?'lineTo':'moveTo'](...p.L[k]));g.stroke()}
   p.L.forEach(q=>{g.beginPath();g.arc(q[0],q[1],4.2,0,7);g.fillStyle='#9dff5c';g.fill()});
   if(p.pin){g.beginPath();g.arc(p.x,p.y,13,0,7);g.lineWidth=3;g.strokeStyle='#fff';g.stroke()}}
  for(let i=parts.length;i--;){const p=parts[i];p.l-=dt*2.6;if(p.l<=0){parts.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;g.globalAlpha=p.l;g.beginPath();g.arc(p.x,p.y,2.6,0,7);g.fillStyle=p.c;g.fill()}g.globalAlpha=1;
  if(live){const s=Math.floor((Date.now()-t0)/1000),v=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if($('stat').textContent!==v)$('stat').textContent=v;
-  if(logDirty&&t-lastLog>.12||t-lastLog>.6){lastLog=t;logDirty=false;$('fps').textContent=(HD.length||lastRes?Math.round(1/gapR):0)+' fps';$('sum').textContent=`hands ${HD.length}  points ${HD.length*21}  strings ${S.length}`;$('ev').replaceChildren(...log.map(r=>{const li=document.createElement('li');r.forEach(x=>{const q=document.createElement('span');q.textContent=x;li.append(q)});return li}))}}
+  if(logDirty&&t-lastLog>.12||t-lastLog>.6){lastLog=t;logDirty=false;$('fps').textContent=(HD.length||lastRes?Math.round(1/gapR):0)+' fps';$('sum').textContent=`hands ${HD.length}  points ${HD.length*21}  ${inst==='drums'?'pads 8':'strings '+S.length}`;$('ev').replaceChildren(...log.map(r=>{const li=document.createElement('li');r.forEach(x=>{const q=document.createElement('span');q.textContent=x;li.append(q)});return li}))}}
  requestAnimationFrame(frame);
 }
 
@@ -436,20 +499,21 @@ function undo(){if(mode!=='draw')return locked();if(!past.length)return say('Not
 function setMode(m,quiet){
  const ed=m==='draw';if(m!==mode){cancelHands();for(const p of T.values())if(p.d&&p.go)drop(p.d);T.clear();tap=null;HD.forEach(p=>{p.pin=0;p.n=0;p.used=0;p.tip.forEach(f=>f.sd={})})}
  mode=m;store.mode=m;save();$('mDraw').setAttribute('aria-pressed',ed);$('mPlay').setAttribute('aria-pressed',!ed);cv.classList.toggle('play',!ed);
- $('undo').hidden=$('clear').hidden=!ed;$('range').disabled=$('scale').disabled=!ed;tips();if(!quiet)say(ed?'Edit: add, move, stretch or remove strings':'Play: strings are locked',1800);
+ $('undo').hidden=$('clear').hidden=!ed||inst==='drums';$('range').disabled=$('scale').disabled=!ed;tips();if(!quiet)say(inst==='drums'?(ed?'Edit: pinch or drag a pad to move it':'Play: pads are locked'):ed?'Edit: add, move, stretch or remove strings':'Play: strings are locked',1800);
 }
-function tips(){const ed=mode==='draw';$('tip').textContent=!ed?(live?'Move your index finger down through a string to play it. Moving back up is silent. The strings are locked, so nothing can move. Press Edit to change them.':'Tap a string, or swipe across several. They are locked. Press Edit to change them.'):live?'Pinch both hands and pull to make a string. Pinch an end to stretch it, or twice to remove it. Press Play to lock the strings.':'Drag to draw a string: short is high, long is low. Drag an end to retune it, or double-tap it to remove. Press Play to lock the strings.';if(!live)$('stat').textContent='Touch to play'}
-$('mDraw').onclick=()=>setMode('draw');$('mPlay').onclick=()=>setMode('play');$('undo').onclick=undo;
-const locked=()=>say('Strings are locked. Press Edit to change them.',2200);
+function tips(){const ed=mode==='draw';$('tip').textContent=inst==='drums'?(ed?'Pinch a pad with one hand, or drag it, to move it. Press Play to lock the pads.':live?'Flick an index finger down on a pad to hit it. Faster is louder. The pads are locked.':'Tap the pads, or press keys 1 to 8. The pads are locked.'):!ed?(live?'Move your index finger down through a string to play it. Moving back up is silent. The strings are locked, so nothing can move. Press Edit to change them.':'Tap a string, or swipe across several. They are locked. Press Edit to change them.'):live?'Pinch both hands and pull to make a string. Pinch an end to stretch it, or twice to remove it. Press Play to lock the strings.':'Drag to draw a string: short is high, long is low. Drag an end to retune it, or double-tap it to remove. Press Play to lock the strings.';if(!live)$('stat').textContent='Touch to play'}
+$('mDraw').onclick=()=>setMode('draw');$('mPlay').onclick=()=>setMode('play');$('undo').onclick=undo;$('iPiano').onclick=()=>setInst('piano');$('iDrums').onclick=()=>setInst('drums');
+$('padreset').onclick=()=>{if(mode!=='draw')return locked();store.pads={};save();placePads();say('Pads are back in their usual places',1800)};
+const locked=()=>say((inst==='drums'?'Pads':'Strings')+' are locked. Press Edit to change them.',2200);
 $('clear').onclick=()=>{if(mode!=='draw')return locked();if(!S.length)return;snap();S=[];store.links={};keep();show('');say('Strings cleared. Undo brings them back.',2500)};
 if(matchMedia('(max-width:640px)').matches&&!store.range)$('range').value='48,84';
-for(const k of['range','scale','tips','pedal','sens','vol']){if(store[k]!=null)$(k).value=store[k];$(k).addEventListener('input',()=>{store[k]=$(k).value;save();if(k==='vol')setVol();if(k==='range'||k==='scale'){setNotes();snap();S.forEach(s=>{if(!notes.includes(s.m))s.m=notes.reduce((a,b)=>Math.abs(b-s.m)<Math.abs(a-s.m)?b:a)});keep()}})}
+for(const k of['range','scale','tips','pedal','sens','vol','kit']){if(store[k]!=null)$(k).value=store[k];$(k).addEventListener('input',()=>{store[k]=$(k).value;save();if(k==='vol')setVol();if(k==='range'||k==='scale'){setNotes();snap();S.forEach(s=>{if(!notes.includes(s.m))s.m=notes.reduce((a,b)=>Math.abs(b-s.m)<Math.abs(a-s.m)?b:a)});keep()}})}
 $('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);setVol()};
 function big(on){stage.classList.toggle('big',on);$('big').setAttribute('aria-pressed',on);document.body.style.overflow=on?'hidden':'';if(on)stage.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});lay()}
 $('big').onclick=()=>big(!stage.classList.contains('big'));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&stage.classList.contains('big'))big(false)});
 $('go').onclick=start;$('end').onclick=()=>stop('Call ended. The camera is off.');
-const ro=new ResizeObserver(lay);ro.observe(stage);lay();setNotes();if(Array.isArray(store.s))S=store.s.filter(s=>[s.x,s.y,s.a,s.m].every(Number.isFinite)).map(mk);dots();setMode(store.mode==='play'&&S.length?'play':'draw',1);
+const ro=new ResizeObserver(lay);ro.observe(stage);lay();setNotes();if(Array.isArray(store.s))S=store.s.filter(s=>[s.x,s.y,s.a,s.m].every(Number.isFinite)).map(mk);dots();setMode(store.mode==='play'&&(S.length||inst==='drums')?'play':'draw',1);setInst(inst,1);
 $('kw').scrollLeft=($('kw').scrollWidth-$('kw').clientWidth)*.55;
 frame();globalThis.air={onHands,state:()=>({S:pack(),n:notes.length,HD:HD.length,shown,smp:Object.keys(smp).length,log:log.slice(),pair:!!pair}),heard,parse,fakeLive(v){live=v;lastRes=now();tips()}};
 }

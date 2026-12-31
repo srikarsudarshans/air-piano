@@ -13,6 +13,7 @@ Use **Edit** to add, move, stretch and remove strings. Use **Play** to lock them
 - **Retune:** pinch one end, hold, and stretch.
 - **Move:** pinch the middle.
 - **Remove:** pinch the same end twice, quickly.
+- **Drums:** press **Drums** for eight pads. Flick an index finger down on a pad to hit it. In Edit, pinch or drag a pad to move it. Keys 1 to 8 work too.
 - **Lock notes together:** say "A four and F three lock", and F3 sounds whenever you play A4. Say "unlock A four" to stop.
 - **Save:** press **Songs** to save your strings under a song name and open them later. Songs are kept in your browser.
 - **By voice:** press the microphone and say a note, like "A four" or "C sharp five", and its string pops up. Also: "remove A four", "play A four", "undo", "clear", "edit", "play", "save as (name)", "open (name)". Works in Chrome and Safari.
