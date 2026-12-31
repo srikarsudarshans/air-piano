@@ -9,11 +9,12 @@ Pull a string between your hands and hear a piano. The length of the string sets
 Use **Edit** to add, move, stretch and remove strings. Use **Play** to lock them, so you can only play.
 
 - **Pull:** pinch thumb and index finger on both hands, then pull apart. Open your fingers to leave the string there.
-- **Play:** pass your open fingertips through a string. Faster is louder.
+- **Play:** move an index finger down through a string. Faster is louder, and lifting back up is silent.
 - **Retune:** pinch one end, hold, and stretch.
 - **Move:** pinch the middle.
 - **Remove:** pinch the same end twice, quickly.
-- **By voice:** press the microphone and say a note, like "A four" or "C sharp five", and its string pops up. Also: "remove A four", "play A four", "undo", "clear", "edit", "play". Works in Chrome and Safari.
+- **Save:** press **Songs** to save your strings under a song name and open them later. Songs are kept in your browser.
+- **By voice:** press the microphone and say a note, like "A four" or "C sharp five", and its string pops up. Also: "remove A four", "play A four", "undo", "clear", "edit", "play", "save as (name)", "open (name)". Works in Chrome and Safari.
 - **Without a camera:** drag to draw strings, then tap or swipe in Play. Keys 1 to 9 play strings from lowest to highest.
 
 ## Run it locally
