@@ -65,7 +65,7 @@ p{margin:0}button,select,input{font:inherit;color:inherit;letter-spacing:inherit
 @media(max-width:400px){.bar{gap:7px}.bar button{width:44px;height:44px}.bar #go{padding:0 14px 0 11px}}
 
 #wall{background:radial-gradient(circle at 50% 30%,#3a3f4d,#0c0d11)}#wall svg{opacity:.22;filter:blur(6px)}
-#mode{display:flex;flex:none;background:#ffffff24;border-radius:99px}#mode button{background:none}#mode button[aria-pressed=true]{background:#fff}
+#mode{display:flex;flex:none;background:#ffffff24;border-radius:99px}#mode button{background:none;width:auto;border-radius:99px;padding:0 16px 0 12px;display:flex;align-items:center;gap:7px;font-weight:600;font-size:16px}@media(max-width:640px){#mode button{padding:0 10px;font-size:15px}#mode svg{display:none}}#mode button[aria-pressed=true]{background:#fff}
 #log{position:absolute;right:clamp(12px,2vw,22px);bottom:clamp(88px,10vw,104px);width:min(300px,30%);background:#000000b8;border:1px solid #ffffff38;border-radius:14px;padding:10px 12px;font:13px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:0;pointer-events:none}
 #log header{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ffffff30;padding-bottom:5px;margin-bottom:5px}#log ol{margin:0;padding:0;list-style:none}#log li{display:flex;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden}#log li span:last-child{color:#7ee2a0}#log li:not(:last-child){opacity:.6}
 #keys{position:relative;height:clamp(84px,11vw,130px);min-width:860px;touch-action:pan-x;cursor:pointer}
@@ -85,7 +85,7 @@ p{margin:0}button,select,input{font:inherit;color:inherit;letter-spacing:inherit
 <div id="msg" role="status" hidden></div>
 <div class="bar">
 <button id="mute" aria-label="Mute sound" aria-pressed="false" title="Mute"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
-<div id="mode" role="group" aria-label="Touch mode"><button id="mDraw" aria-label="Draw strings" title="Draw strings"><svg viewBox="0 0 24 24"><path d="m5 19 1-4L16 5l3 3L9 18Zm9-12 3 3"/></svg></button><button id="mPlay" aria-label="Play strings" title="Play strings"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button></div>
+<div id="mode" role="group" aria-label="Mode"><button id="mDraw" title="Edit: add, move, stretch and remove strings"><svg viewBox="0 0 24 24"><path d="m5 19 1-4L16 5l3 3L9 18Zm9-12 3 3"/></svg><span>Edit</span></button><button id="mPlay" title="Play: strings are locked"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Play</span></button></div>
 <button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 4.5 9.5 9 14M5 9.500h9a5 5 0 0 1 0 10h-3"/></svg></button>
 <button id="clear" aria-label="Clear all strings" title="Clear all strings"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.500h5V7M6.5 7l1 12.500h9l1-12.500M10.5 11v5M13.5 11v5"/></svg></button>
 <button id="mic" aria-label="Voice commands" aria-pressed="false" title="Say a note to add its string"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
@@ -106,11 +106,11 @@ p{margin:0}button,select,input{font:inherit;color:inherit;letter-spacing:inherit
 #privacy{padding-block:clamp(52px,7vw,96px)}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px;margin-top:32px}.three h3,.more h3{font-size:21px;margin-bottom:8px}.three p,.more p{color:var(--dim)}
 footer{background:var(--soft);color:var(--dim);font-size:14px;padding-block:22px}footer a{color:inherit}
 </style>
-<section id="learn"><div class="w"><h2>Three moves to learn.</h2><div class="steps">
-<article><svg viewBox="0 0 360 210" aria-hidden="true"><use href="#hd" x="6" y="36" width="104" height="130"/><use href="#hd" transform="translate(354 36) scale(-1 1)" width="104" height="130"/><path d="M96 86H264" stroke="#8fd0ff" stroke-width="12" opacity=".3" stroke-linecap="round"/><path d="M96 86H264" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="180" y="68" fill="#fff" font-size="20" font-weight="600" text-anchor="middle">G♯4</text></svg><div><h3>Pull</h3><p>Touch thumb to index finger on both hands and pull apart. The note shows as you stretch. Open your fingers to leave the string there.</p></div></article>
-<article><svg viewBox="0 0 360 210" aria-hidden="true" font-size="17" font-weight="600" fill="#fff"><g stroke="#8fd0ff" stroke-width="12" opacity=".3" stroke-linecap="round"><path d="M40 52h60M40 104h140M40 156h230"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M40 52h60M40 104h140M40 156h230"/></g><text x="116" y="58">High</text><text x="196" y="110">Middle</text><text x="286" y="162">Low</text></svg><div><h3>Play</h3><p>Open your hand and pass your fingertips through a string. Faster is louder. Short strings play high and long ones play low, as in a real piano.</p></div></article>
+<section id="learn"><div class="w"><h2>Edit your strings, then play them.</h2><div class="steps">
+<article><svg viewBox="0 0 360 210" aria-hidden="true"><use href="#hd" x="6" y="36" width="104" height="130"/><use href="#hd" transform="translate(354 36) scale(-1 1)" width="104" height="130"/><path d="M96 86H264" stroke="#8fd0ff" stroke-width="12" opacity=".3" stroke-linecap="round"/><path d="M96 86H264" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="180" y="68" fill="#fff" font-size="20" font-weight="600" text-anchor="middle">G♯4</text></svg><div><h3>Pull</h3><p>In Edit, touch thumb to index finger on both hands and pull apart. The note shows as you stretch. Open your fingers to leave the string there.</p></div></article>
+<article><svg viewBox="0 0 360 210" aria-hidden="true" font-size="17" font-weight="600" fill="#fff"><g stroke="#8fd0ff" stroke-width="12" opacity=".3" stroke-linecap="round"><path d="M40 52h60M40 104h140M40 156h230"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M40 52h60M40 104h140M40 156h230"/></g><text x="116" y="58">High</text><text x="196" y="110">Middle</text><text x="286" y="162">Low</text></svg><div><h3>Play</h3><p>Press Play to lock your strings. Open your hand and pass your fingertips through a string. Faster is louder. Short strings play high and long ones play low, as in a real piano.</p></div></article>
 <article><svg viewBox="0 0 360 210" aria-hidden="true"><path d="M50 118H186" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M186 118H232" stroke="#8fd0ff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/><circle cx="50" cy="118" r="6" fill="#fff"/><use href="#hd" transform="translate(336 68) scale(-1 1)" width="104" height="130"/><text x="118" y="98" fill="#fff" font-size="20" font-weight="600" text-anchor="middle">C5 → A4</text></svg><div><h3>Change</h3><p>Pinch one end with one hand to stretch it to a new note. Pinch the middle to move it. Pinch an end twice, quickly, to make the string disappear.</p></div></article>
-</div><div class="more"><div><h3>By touch or mouse</h3><p>In draw mode, drag on empty space to make a string, and drag its ends or middle to change it. Double-tap an end to remove it. In play mode, tap or swipe across strings.</p></div><div><h3>By voice</h3><p>Press the microphone and say a note, such as “A four” or “C sharp five”, and its string pops up. Say several in a row, or say “remove A four”, “play A four”, “undo” or “clear”. If a letter is misheard, try “alpha four” or “bravo four”.</p></div><div><h3>By keyboard</h3><p>Keys 1 to 9 play your strings from lowest to highest. Command or Control Z undoes.</p></div><div><h3>Notes hard to hit?</h3><p>Choose a smaller range or a scale. Fewer notes share the same space, so each one is easier to find.</p></div></div></div></section>
+</div><div class="more"><div><h3>By touch or mouse</h3><p>In Edit, drag on empty space to make a string, and drag its ends or middle to change it. Double-tap an end to remove it. In Play, tap or swipe across strings.</p></div><div><h3>By voice</h3><p>Press the microphone and say a note, such as “A four” or “C sharp five”, and its string pops up. Say several in a row, or say “remove A four”, “play A four”, “undo” or “clear”. Say “edit” or “play” to switch modes. If a letter is misheard, try “alpha four” or “bravo four”.</p></div><div><h3>By keyboard</h3><p>Keys 1 to 9 play your strings from lowest to highest. Command or Control Z undoes.</p></div><div><h3>Notes hard to hit?</h3><p>Choose a smaller range or a scale. Fewer notes share the same space, so each one is easier to find.</p></div></div></div></section>
 <section id="privacy"><div class="w"><h2>Your video stays on your screen.</h2><div class="three"><div><h3>Your video is never uploaded</h3><p>Hand tracking runs in your browser. No video is recorded, saved or sent. Voice is off until you press the microphone. It uses your browser’s speech service, which may send audio to its maker, such as Google or Apple.</p></div><div><h3>Best on a computer</h3><p>It also runs in phone browsers, but a laptop gives your hands more room. Sit an arm’s length or more from the camera, with light on your hands. The first camera start loads about 16 MB.</p></div><div><h3>No camera? Still plays</h3><p>Touch, mouse and keyboard work everywhere. Drag to draw strings, then tap or swipe to play them.</p></div></div></div></section></main>
 <footer><div class="w">Hand tracking by MediaPipe Hands. Piano sound: Salamander Grand Piano V3 by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened and converted to MP3.</div></footer>
 
@@ -193,13 +193,13 @@ function show(t,hit){if(t!==shown)$('note').textContent=shown=t;if(hit){$('pip')
 const PCS={c:0,d:2,e:4,f:5,g:7,a:9,b:11},WORD={},say1=(k,w)=>w.split(' ').forEach(x=>WORD[x]=k);
 say1('a','a ay hey eh alpha alfa');say1('b','b be bee bravo');say1('c','c see sea si charlie');say1('d','d dee di delta');say1('e','e ee echo');say1('f','f ef eff foxtrot');say1('g','g gee ji golf');
 say1('0','0 zero');say1('1','1 one won');say1('2','2 two to too');say1('3','3 three tree');say1('4','4 four for fore');say1('5','5 five');say1('6','6 six');say1('7','7 seven');say1('8','8 eight ate');
-say1('#','sharp sharps shop shark');say1('~','flat flats flap');say1('remove','remove delete erase');say1('play','play hit');say1('clear','clear');say1('undo','undo');say1('_','string strings note notes add make draw pull and please octave the with all everything give me now');
+say1('#','sharp sharps shop shark');say1('~','flat flats flap');say1('remove','remove delete erase');say1('play','play hit');say1('clear','clear');say1('edit','edit');say1('undo','undo');say1('_','mode string strings note notes add make draw pull and please octave the with all everything give me now');
 function parse(text){
  let t=' '+text.toLowerCase().replace(/[♯#]/g,' sharp ').replace(/♭/g,' flat ').replace(/\bbefore\b/g,' b 4 ').replace(/\b([a-g])\s?-?\s?(sharp|flat)/g,'$1 $2 ').replace(/\b8([0-8])\b/g,' a $1 ').replace(/([a-z])(\d)/g,'$1 $2').replace(/[^a-z0-9]+/g,' ')+' ';
  const w=t.trim().split(' ').filter(Boolean).map(x=>WORD[x]||'?'),out={do:'add',n:[],bad:0};
  const L=k=>k&&k in PCS;
  for(let i=0;i<w.length;i++){const k=w[i];
-  if(k==='remove'||k==='play'||k==='clear'||k==='undo'){out.do=k;continue}
+  if(k==='remove'||k==='play'||k==='clear'||k==='undo'||k==='edit'){out.do=k;continue}
   if(k==='_')continue;if(!L(k)){out.bad++;continue}
   let j=i+1,sh=0,oc=null;if(w[j]==='#'){sh=1;j++}else if(w[j]==='~'){sh=-1;j++}if(w[j]>='0'&&w[j]<='8'&&w[j].length===1)oc=+w[j++];
   if(oc===null&&!sh&&k==='a'&&w.length>1)continue;
@@ -212,10 +212,13 @@ function voiceAdd(m){
  const s=mk({x:.5,y:.46,a:0,m,v:1});s.pop=now();S.push(s);tidy();s.y=s.to;s.quiet=now()+.4;strike(s,.6,s.x*W,s.y*H);
 }
 function heard(alts){
- let best=null;for(const a of alts){const p=parse(a),ok=p.do==='clear'||p.do==='undo'||p.n.length;if(!ok||p.bad>1)continue;p.score=p.bad*2-p.n.filter(x=>x.sure).length;p.text=a;if(!best||p.score<best.score)best=p}
+ let best=null;for(const a of alts){const p=parse(a),ok=['clear','undo','edit','play'].includes(p.do)||p.n.length;if(!ok||p.bad>1)continue;p.score=p.bad*2-p.n.filter(x=>x.sure).length;p.text=a;if(!best||p.score<best.score)best=p}
  if(!best){say('Heard “'+String(alts[0]||'').trim().slice(0,40)+'”. Try a note, like “A four” or “C sharp five”.',3000);return}
  const names=best.n.map(x=>nm(x.m)).join(', ');
- if(best.do==='undo'){undo();say('Undone',1200)}
+ if(best.do==='edit')setMode('draw');
+ else if(best.do==='play'&&!best.n.length)setMode('play');
+ else if(best.do!=='play'&&mode!=='draw')return locked();
+ else if(best.do==='undo'){undo();say('Undone',1200)}
  else if(best.do==='clear')$('clear').click();
  else if(best.do==='remove'){const k=new Set(best.n.map(x=>x.m));if(S.some(s=>k.has(s.m))){snap();S=S.filter(s=>!k.has(s.m));tidy();keep();say('Removed '+names,1500)}else say('No '+names+' string to remove',1800)}
  else if(best.do==='play'){best.n.forEach((x,i)=>setTimeout(()=>{const s=S.find(s=>s.m===x.m);if(s)strike(s,.7,s.x*W,s.y*H);else{piano(x.m,.7);press(x.m);show(nm(x.m),1)}},i*350))}
@@ -274,10 +277,10 @@ function onHands(res){
   const dt=clamp(t-p.t,.008,.25);p.t=t;p.L=L;
   const palm=Math.max(H2(L[0][0]-c[0],L[0][1]-c[1]),H2(L[5][0]-L[17][0],L[5][1]-L[17][1])*1.3),gap=H2(L[4][0]-L[8][0],L[4][1]-L[8][1])/palm;p.gap=gap;
   const mx=(L[4][0]+L[8][0])/2,my=(L[4][1]+L[8][1])/2,q=H2(mx-p.x,my-p.y)/H/dt,a=clamp(.3+q*.55,.3,1);p.x+=a*(mx-p.x);p.y+=a*(my-p.y);
-  if(p.pin){if(gap<.3||!p.tight)p.tight=[p.x,p.y];if(gap>.42){p.pin=0;letGo(p);p.used=0;p.rest=t+.25;ev('fingers open','let go')}}
+  const ed=mode==='draw';if(!ed){p.pin=0;p.n=0}else if(p.pin){if(gap<.3||!p.tight)p.tight=[p.x,p.y];if(gap>.42){p.pin=0;letGo(p);p.used=0;p.rest=t+.25;ev('fingers open','let go')}}
   else if(gap<.24){if(++p.n>=2||gap<.17){p.pin=1;p.used=0;p.tight=[mx,my];p.x=mx;p.y=my;p.at=t;ev('fingers touch, gap '+gap.toFixed(2),'pinch')}}else p.n=0;
   p.tip.forEach((f,i)=>{const[X,Y]=L[4+i*4],v=H2(X-f.x,Y-f.y)/H/dt,k=clamp(.4+v*.6,.4,1),nx=f.x+k*(X-f.x),ny=f.y+k*(Y-f.y);
-   if(p.pin||gap<.42&&i<2||t<p.rest||($('tips').value==='one'&&i!==1))f.sd={};else cross(f,nx,ny,H*.007,v);f.x=nx;f.y=ny});
+   if(p.pin||ed&&(gap<.42&&i<2||t<p.rest)||($('tips').value==='one'&&i!==1))f.sd={};else cross(f,nx,ny,H*.007,v);f.x=nx;f.y=ny});
   next.push(p)});
  old.forEach(p=>{if(t-p.t<Math.max(.18,gapR*2))next.push(p);else{letGo(p);ev('hand left the picture','let it go')}});
  HD=next;
@@ -357,7 +360,7 @@ function frame(){
  for(const s of S)if(!hid.has(s))wire(...ends(s),s.m,s,t,ds.some(d=>d.s===s));
  if(pair)ds.push(pair);
  if(tap&&t-tap.t<1&&S.includes(tap.s)){const e=ends(tap.s);g.beginPath();g.arc(e[tap.e*2],e[tap.e*2+1],15,0,7);g.lineWidth=3;g.strokeStyle='#ff453a';g.stroke()}
- if(!S.length&&!ds.length&&$('msg').hidden)tag(live?'Pinch both hands and pull':'Drag to draw your first string',W/2,H*.46,W<560?18:24);
+ if(!S.length&&!ds.length&&$('msg').hidden)tag(mode==='play'?'Press Edit to add strings':live?'Pinch both hands and pull':'Drag to draw your first string',W/2,H*.46,W<560?18:24);
  for(const d of ds)if(d.k!=='move'&&d.m)wire(d.ax,d.ay,d.x,d.y,d.m,null,t,1);
  if(ds.some(d=>d.k==='move')){const b=bin(),on=ds.some(d=>d.k==='move'&&inBin(d));g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fillStyle=on?'#ff453a':'#1c1c1ed0';g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke();g.save();g.translate(b.x-12,b.y-12);g.lineWidth=1.9;g.stroke(new Path2D('M4.5 7h15M9.5 7V4.500h5V7M6.5 7l1 12.500h9l1-12.500M10.5 11v5M13.5 11v5'));g.restore()}
  for(const p of HD){g.lineCap='round';g.lineJoin='round';g.strokeStyle='#ff453a';g.lineWidth=2.4;for(const c of LINKS){g.beginPath();c.forEach((k,i)=>g[i?'lineTo':'moveTo'](...p.L[k]));g.stroke()}
@@ -370,11 +373,16 @@ function frame(){
 }
 
 /* ---------- controls ---------- */
-function undo(){if(!past.length)return say('Nothing to undo',1500);S=past.pop().map(mk);keep()}
-function setMode(m){mode=m;$('mDraw').setAttribute('aria-pressed',m==='draw');$('mPlay').setAttribute('aria-pressed',m==='play');cv.classList.toggle('play',m==='play');tips()}
-function tips(){$('mode').hidden=live;$('tip').textContent=live?'Pinch both hands and pull to make a string. Open your hands and pass your fingertips through the strings to play. Pinch an end twice to remove one.':mode==='draw'?'Drag anywhere to draw a string: short is high, long is low. Drag an end to retune it, tap a string to hear it, or double-tap an end to remove it.':'Tap a string, or swipe across several. Switch to the pencil to draw more.';if(!live)$('stat').textContent='Touch to play'}
+function undo(){if(mode!=='draw')return locked();if(!past.length)return say('Nothing to undo',1500);S=past.pop().map(mk);keep()}
+function setMode(m,quiet){
+ const ed=m==='draw';if(m!==mode){cancelHands();for(const p of T.values())if(p.d&&p.go)drop(p.d);T.clear();tap=null;HD.forEach(p=>{p.pin=0;p.n=0;p.used=0;p.tip.forEach(f=>f.sd={})})}
+ mode=m;store.mode=m;save();$('mDraw').setAttribute('aria-pressed',ed);$('mPlay').setAttribute('aria-pressed',!ed);cv.classList.toggle('play',!ed);
+ $('undo').hidden=$('clear').hidden=!ed;$('range').disabled=$('scale').disabled=!ed;tips();if(!quiet)say(ed?'Edit: add, move, stretch or remove strings':'Play: strings are locked',1800);
+}
+function tips(){const ed=mode==='draw';$('tip').textContent=!ed?(live?'Pass your fingertips through the strings to play. They are locked, so nothing can move. Press Edit to change them.':'Tap a string, or swipe across several. They are locked. Press Edit to change them.'):live?'Pinch both hands and pull to make a string. Pinch an end to stretch it, or twice to remove it. Press Play to lock the strings.':'Drag to draw a string: short is high, long is low. Drag an end to retune it, or double-tap it to remove. Press Play to lock the strings.';if(!live)$('stat').textContent='Touch to play'}
 $('mDraw').onclick=()=>setMode('draw');$('mPlay').onclick=()=>setMode('play');$('undo').onclick=undo;
-$('clear').onclick=()=>{if(!S.length)return;snap();S=[];keep();show('');say('Strings cleared. Undo brings them back.',2500)};
+const locked=()=>say('Strings are locked. Press Edit to change them.',2200);
+$('clear').onclick=()=>{if(mode!=='draw')return locked();if(!S.length)return;snap();S=[];keep();show('');say('Strings cleared. Undo brings them back.',2500)};
 if(matchMedia('(max-width:640px)').matches&&!store.range)$('range').value='48,84';
 for(const k of['range','scale','tips','pedal','sens','vol']){if(store[k]!=null)$(k).value=store[k];$(k).addEventListener('input',()=>{store[k]=$(k).value;save();if(k==='vol')setVol();if(k==='range'||k==='scale'){setNotes();snap();S.forEach(s=>{if(!notes.includes(s.m))s.m=notes.reduce((a,b)=>Math.abs(b-s.m)<Math.abs(a-s.m)?b:a)});keep()}})}
 $('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);setVol()};
@@ -382,7 +390,7 @@ function big(on){stage.classList.toggle('big',on);$('big').setAttribute('aria-pr
 $('big').onclick=()=>big(!stage.classList.contains('big'));
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&stage.classList.contains('big'))big(false)});
 $('go').onclick=start;$('end').onclick=()=>stop('Call ended. The camera is off.');
-const ro=new ResizeObserver(lay);ro.observe(stage);lay();setNotes();if(Array.isArray(store.s))S=store.s.filter(s=>[s.x,s.y,s.a,s.m].every(Number.isFinite)).map(mk);dots();setMode('draw');
+const ro=new ResizeObserver(lay);ro.observe(stage);lay();setNotes();if(Array.isArray(store.s))S=store.s.filter(s=>[s.x,s.y,s.a,s.m].every(Number.isFinite)).map(mk);dots();setMode(store.mode==='play'&&S.length?'play':'draw',1);
 $('kw').scrollLeft=($('kw').scrollWidth-$('kw').clientWidth)*.55;
 frame();globalThis.air={onHands,state:()=>({S:pack(),n:notes.length,HD:HD.length,shown,smp:Object.keys(smp).length,log:log.slice(),pair:!!pair}),heard,parse,fakeLive(v){live=v;lastRes=now();tips()}};
 }
